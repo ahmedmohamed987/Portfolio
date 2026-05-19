@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform, useSpring, useMotionValue, useMotionTemplate } from 'framer-motion'
 import { useEffect, useState, useRef } from 'react'
+import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -66,8 +67,20 @@ const projects = [
     features: ['Backend API development', 'TBO & WebBeds integration', 'Amazon Payment Services', 'Performance optimization'],
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
-    image: '🏨',
+    image: 'abraj-hotel.png',
+    imageType: 'image',
     gradient: 'from-[#D4A373] to-[#C89B6D]'
+  },
+  {
+    title: 'Restaurant Website',
+    description: 'Modern restaurant website with online menu, table reservation system, and customer reviews.',
+    technologies: ['Laravel', 'MySQL', 'Vue.js', 'Stripe'],
+    features: ['Online menu', 'Table reservation', 'Payment integration', 'Admin dashboard'],
+    github: 'https://github.com/ahmedmohamed987?tab=repositories',
+    demo: '#',
+    image: 'restaurant-website.png',
+    imageType: 'image',
+    gradient: 'from-[#E6B98A] to-[#D4A373]'
   },
   {
     title: 'Health Calculators',
@@ -77,6 +90,7 @@ const projects = [
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
     image: '🏥',
+    imageType: 'emoji',
     gradient: 'from-[#E6B98A] to-[#D4A373]'
   },
   {
@@ -87,6 +101,7 @@ const projects = [
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
     image: '🛒',
+    imageType: 'emoji',
     gradient: 'from-[#94A3B8] to-[#64748B]'
   },
   {
@@ -97,6 +112,7 @@ const projects = [
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
     image: '📅',
+    imageType: 'emoji',
     gradient: 'from-[#C89B6D] to-[#B8895E]'
   }
 ]
@@ -818,7 +834,7 @@ export default function Portfolio() {
                 className="group"
               >
                 <GlassCard className="overflow-hidden h-full flex flex-col">
-                  <div className={`h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center text-7xl relative overflow-hidden`}>
+                  <div className={`h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center relative overflow-hidden`}>
                     <motion.div
                       animate={{ rotate: 360 }}
                       transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
@@ -828,7 +844,17 @@ export default function Portfolio() {
                         backgroundSize: '200% 200%'
                       }}
                     />
-                    <span className="relative z-10">{project.image}</span>
+                    {project.imageType === 'image' ? (
+                      <Image
+                        src={`/${project.image}`}
+                        alt={project.title}
+                        width={400}
+                        height={200}
+                        className="relative z-10 w-full h-full object-cover"
+                      />
+                    ) : (
+                      <span className="relative z-10 text-7xl">{project.image}</span>
+                    )}
                   </div>
                   <div className="p-6 flex-1 flex flex-col">
                     <h3 className="text-xl font-bold text-[#F8FAFC] mb-3">{project.title}</h3>
