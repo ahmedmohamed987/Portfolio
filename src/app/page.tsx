@@ -1,9 +1,9 @@
 'use client'
 
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
+import { motion, useScroll, useTransform, useSpring, useMotionValue, useMotionTemplate } from 'framer-motion'
 import { useEffect, useState, useRef } from 'react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { Input } from '@/components/ui/input'
@@ -12,22 +12,23 @@ import {
   Github, Linkedin, Mail, MessageSquare, Download, ExternalLink,
   Code, Database, Layout, Server, Cpu, Shield, GraduationCap,
   Star, GitFork, Eye, Users, Briefcase, Award, Zap,
-  Menu, X, ArrowUpRight, Sparkles
+  Menu, X, ArrowUpRight, Sparkles, ChevronRight
 } from 'lucide-react'
 
+// Content - KEPT EXACTLY THE SAME
 const skills = [
-  { name: 'PHP', level: 95, icon: <Code className="w-5 h-5" /> },
-  { name: 'Laravel', level: 95, icon: <Layout className="w-5 h-5" /> },
-  { name: 'MySQL', level: 90, icon: <Database className="w-5 h-5" /> },
-  { name: 'REST APIs', level: 92, icon: <Server className="w-5 h-5" /> },
-  { name: 'JavaScript', level: 88, icon: <Code className="w-5 h-5" /> },
-  { name: 'Vue.js', level: 85, icon: <Layout className="w-5 h-5" /> },
-  { name: 'React', level: 85, icon: <Layout className="w-5 h-5" /> },
-  { name: 'Git & GitHub', level: 90, icon: <Github className="w-5 h-5" /> },
-  { name: 'Linux', level: 85, icon: <Cpu className="w-5 h-5" /> },
-  { name: 'Docker', level: 80, icon: <Server className="w-5 h-5" /> },
-  { name: 'API Security', level: 88, icon: <Shield className="w-5 h-5" /> },
-  { name: 'System Design', level: 85, icon: <Server className="w-5 h-5" /> },
+  { name: 'PHP', level: 95, icon: <Code className="w-5 h-5" />, category: 'Backend' },
+  { name: 'Laravel', level: 95, icon: <Layout className="w-5 h-5" />, category: 'Backend' },
+  { name: 'MySQL', level: 90, icon: <Database className="w-5 h-5" />, category: 'Backend' },
+  { name: 'REST APIs', level: 92, icon: <Server className="w-5 h-5" />, category: 'Backend' },
+  { name: 'JavaScript', level: 88, icon: <Code className="w-5 h-5" />, category: 'Frontend' },
+  { name: 'Vue.js', level: 85, icon: <Layout className="w-5 h-5" />, category: 'Frontend' },
+  { name: 'React', level: 85, icon: <Layout className="w-5 h-5" />, category: 'Frontend' },
+  { name: 'Git & GitHub', level: 90, icon: <Github className="w-5 h-5" />, category: 'Tools' },
+  { name: 'Linux', level: 85, icon: <Cpu className="w-5 h-5" />, category: 'Tools' },
+  { name: 'Docker', level: 80, icon: <Server className="w-5 h-5" />, category: 'DevOps' },
+  { name: 'API Security', level: 88, icon: <Shield className="w-5 h-5" />, category: 'Security' },
+  { name: 'System Design', level: 85, icon: <Server className="w-5 h-5" />, category: 'Architecture' },
 ]
 
 const experiences = [
@@ -65,7 +66,8 @@ const projects = [
     features: ['Backend API development', 'TBO & WebBeds integration', 'Amazon Payment Services', 'Performance optimization'],
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
-    image: '🏨'
+    image: '🏨',
+    gradient: 'from-purple-500 to-pink-500'
   },
   {
     title: 'Appointment Booking System',
@@ -74,7 +76,8 @@ const projects = [
     features: ['Calendar sync', 'SMS/email reminders', 'Payment integration', 'Client portal'],
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
-    image: '📅'
+    image: '📅',
+    gradient: 'from-cyan-500 to-blue-500'
   },
   {
     title: 'E-commerce Platform',
@@ -83,7 +86,8 @@ const projects = [
     features: ['Product management', 'Shopping cart', 'Multiple payment gateways', 'Order tracking'],
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
-    image: '🛒'
+    image: '🛒',
+    gradient: 'from-green-500 to-emerald-500'
   },
   {
     title: 'Learning Management System',
@@ -92,7 +96,8 @@ const projects = [
     features: ['Course creation', 'Video streaming', 'Quizzes & assignments', 'Certificates'],
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
-    image: '📚'
+    image: '📚',
+    gradient: 'from-orange-500 to-red-500'
   },
   {
     title: 'REST API SaaS Backend',
@@ -101,7 +106,8 @@ const projects = [
     features: ['JWT authentication', 'Rate limiting', 'API documentation', 'Analytics dashboard'],
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
-    image: '⚡'
+    image: '⚡',
+    gradient: 'from-violet-500 to-purple-500'
   }
 ]
 
@@ -109,36 +115,40 @@ const services = [
   {
     icon: <Code className="w-8 h-8" />,
     title: 'Full Stack Web Development',
-    description: 'Building complete web applications from frontend to backend using modern technologies and best practices.'
+    description: 'Building complete web applications from frontend to backend using modern technologies and best practices.',
+    gradient: 'from-purple-500 to-pink-500'
   },
   {
     icon: <Server className="w-8 h-8" />,
     title: 'Laravel Backend Development',
-    description: 'Creating robust, scalable backend systems with Laravel framework following clean architecture principles.'
+    description: 'Creating robust, scalable backend systems with Laravel framework following clean architecture principles.',
+    gradient: 'from-blue-500 to-cyan-500'
   },
   {
     icon: <Layout className="w-8 h-8" />,
     title: 'API Development',
-    description: 'Designing and building RESTful APIs with proper authentication, documentation, and security measures.'
+    description: 'Designing and building RESTful APIs with proper authentication, documentation, and security measures.',
+    gradient: 'from-green-500 to-teal-500'
   },
   {
     icon: <Database className="w-8 h-8" />,
     title: 'System Architecture',
-    description: 'Architecting scalable, maintainable systems that can handle growth and complexity efficiently.'
+    description: 'Architecting scalable, maintainable systems that can handle growth and complexity efficiently.',
+    gradient: 'from-orange-500 to-red-500'
   },
   {
     icon: <Zap className="w-8 h-8" />,
     title: 'Database Optimization',
-    description: 'Optimizing database performance, designing efficient schemas, and implementing caching strategies.'
+    description: 'Optimizing database performance, designing efficient schemas, and implementing caching strategies.',
+    gradient: 'from-yellow-500 to-orange-500'
   },
   {
     icon: <GraduationCap className="w-8 h-8" />,
     title: 'Technical Mentoring',
-    description: 'Providing one-on-one mentoring, code reviews, and guidance for developers at all skill levels.'
+    description: 'Providing one-on-one mentoring, code reviews, and guidance for developers at all skill levels.',
+    gradient: 'from-indigo-500 to-purple-500'
   }
 ]
-
-
 
 const githubStats = {
   repos: 50,
@@ -149,33 +159,89 @@ const githubStats = {
   languages: ['PHP', 'JavaScript', 'Vue', 'TypeScript', 'CSS']
 }
 
-function CursorGlow() {
-  const [position, setPosition] = useState({ x: 0, y: 0 })
+// Premium UI Components
+
+function FloatingParticles() {
+  const particles = Array.from({ length: 20 }, (_, i) => ({
+    id: i,
+    size: Math.random() * 4 + 2,
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    delay: Math.random() * 5,
+    duration: Math.random() * 10 + 10
+  }))
+
+  return (
+    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+      {particles.map((particle) => (
+        <motion.div
+          key={particle.id}
+          className="absolute rounded-full bg-purple-500/20"
+          style={{
+            width: particle.size,
+            height: particle.size,
+            left: `${particle.x}%`,
+            top: `${particle.y}%`
+          }}
+          animate={{
+            y: [0, -100, 0],
+            opacity: [0.2, 0.5, 0.2],
+            scale: [1, 1.5, 1]
+          }}
+          transition={{
+            duration: particle.duration,
+            delay: particle.delay,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+function MouseGlow() {
+  const mouseX = useMotionValue(0)
+  const mouseY = useMotionValue(0)
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY })
+      mouseX.set(e.clientX)
+      mouseY.set(e.clientY)
     }
 
     window.addEventListener('mousemove', handleMouseMove)
     return () => window.removeEventListener('mousemove', handleMouseMove)
-  }, [])
+  }, [mouseX, mouseY])
+
+  const maskImage = useMotionTemplate`radial-gradient(400px circle at ${mouseX}px ${mouseY}px, transparent, black)`
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-50 transition-opacity duration-300"
+      className="pointer-events-none fixed inset-0 z-50"
       style={{
-        background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, rgba(147, 51, 234, 0.15), transparent 40%)`
+        background: `radial-gradient(600px circle at ${mouseX}px ${mouseY}px, rgba(139, 92, 246, 0.15), transparent 40%)`
       }}
     />
   )
 }
 
-function Section({ children, id, className = '' }: { children: React.ReactNode, id: string, className?: string }) {
+function GlassCard({ children, className = '', ...props }: any) {
+  return (
+    <Card
+      className={`backdrop-blur-xl bg-white/5 border border-white/10 rounded-3xl hover:border-purple-500/30 hover:bg-white/10 transition-all duration-300 ${className}`}
+      {...props}
+    >
+      {children}
+    </Card>
+  )
+}
+
+function SectionWrapper({ children, id, className = '' }: { children: React.ReactNode, id: string, className?: string }) {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start 0.9', 'start 0.25']
+    offset: ['start 0.85', 'start 0.25']
   })
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1])
   const y = useTransform(scrollYProgress, [0, 1], [50, 0])
@@ -185,7 +251,7 @@ function Section({ children, id, className = '' }: { children: React.ReactNode, 
       ref={ref}
       id={id}
       style={{ opacity, y }}
-      className={`py-20 px-4 md:px-8 ${className}`}
+      className={`py-32 px-4 md:px-8 relative ${className}`}
     >
       {children}
     </motion.section>
@@ -195,13 +261,28 @@ function Section({ children, id, className = '' }: { children: React.ReactNode, 
 function AnimatedCounter({ value, suffix = '' }: { value: number, suffix?: string }) {
   const [count, setCount] = useState(0)
   const ref = useRef<HTMLDivElement>(null)
-  const isInView = useSpring(0)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          isInView.set(1)
+          let animationFrame: number
+          const duration = 2000
+          const startTime = performance.now()
+
+          const animate = (currentTime: number) => {
+            const elapsed = currentTime - startTime
+            const progress = Math.min(elapsed / duration, 1)
+            const easeOut = 1 - Math.pow(1 - progress, 3)
+            setCount(Math.floor(value * easeOut))
+
+            if (progress < 1) {
+              animationFrame = requestAnimationFrame(animate)
+            }
+          }
+
+          animationFrame = requestAnimationFrame(animate)
+          return () => cancelAnimationFrame(animationFrame)
         }
       },
       { threshold: 0.5 }
@@ -212,31 +293,12 @@ function AnimatedCounter({ value, suffix = '' }: { value: number, suffix?: strin
     }
 
     return () => observer.disconnect()
-  }, [isInView])
-
-  useEffect(() => {
-    let animationFrame: number
-    const duration = 2000
-    const startTime = performance.now()
-
-    const animate = (currentTime: number) => {
-      const elapsed = currentTime - startTime
-      const progress = Math.min(elapsed / duration, 1)
-      const easeOut = 1 - Math.pow(1 - progress, 3)
-      setCount(Math.floor(value * easeOut))
-
-      if (progress < 1) {
-        animationFrame = requestAnimationFrame(animate)
-      }
-    }
-
-    animationFrame = requestAnimationFrame(animate)
-    return () => cancelAnimationFrame(animationFrame)
   }, [value])
 
   return <span ref={ref}>{count.toLocaleString()}{suffix}</span>
 }
 
+// Main Portfolio Component
 export default function Portfolio() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const { scrollYProgress } = useScroll()
@@ -277,44 +339,53 @@ export default function Portfolio() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-white">
-      <CursorGlow />
-      
+    <div className="min-h-screen bg-[#050816] text-white overflow-x-hidden selection:bg-purple-500/30 selection:text-purple-300">
+      <MouseGlow />
+      <FloatingParticles />
+
+      {/* Animated Background Gradients */}
+      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-500/5 rounded-full blur-3xl animate-pulse delay-2000" />
+      </div>
+
       {/* Navigation */}
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className="fixed top-0 left-0 right-0 z-40 bg-gray-950/80 backdrop-blur-xl border-b border-gray-800/50"
+        className="fixed top-0 left-0 right-0 z-40 backdrop-blur-xl bg-[#050816]/70 border-b border-white/5"
       >
-        <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           <motion.a
             href="#"
-            className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-blue-500 bg-clip-text text-transparent"
+            className="text-2xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent"
             whileHover={{ scale: 1.05 }}
           >
             Dev<span className="text-white">Portfolio</span>
           </motion.a>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex gap-6">
+          <div className="hidden md:flex gap-8">
             {['About', 'Skills', 'Experience', 'Projects', 'Services', 'Contact'].map((item) => (
               <motion.a
                 key={item}
                 href={`#${item.toLowerCase()}`}
-                className="text-sm font-medium text-gray-300 hover:text-white transition-colors"
+                className="text-sm font-medium text-gray-300 hover:text-white transition-colors relative group"
                 whileHover={{ scale: 1.05 }}
               >
                 {item}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-400 to-cyan-400 group-hover:w-full transition-all duration-300" />
               </motion.a>
             ))}
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden"
+            className="md:hidden text-white"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
-            {isMenuOpen ? <X /> : <Menu />}
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
@@ -324,9 +395,9 @@ export default function Portfolio() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-gray-950/95 backdrop-blur-xl border-t border-gray-800/50"
+            className="md:hidden backdrop-blur-xl bg-[#050816]/95 border-t border-white/5"
           >
-            <div className="flex flex-col gap-4 p-4">
+            <div className="flex flex-col gap-4 p-6">
               {['About', 'Skills', 'Experience', 'Projects', 'Services', 'Contact'].map((item) => (
                 <a
                   key={item}
@@ -342,229 +413,262 @@ export default function Portfolio() {
         )}
       </motion.nav>
 
-      {/* Hero Section */}
-      <Section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-        {/* Animated Background */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
-        </div>
-
-        <div className="max-w-6xl mx-auto text-center relative z-10">
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: 'spring', duration: 0.8 }}
-            className="mb-8 relative inline-block"
-          >
-            <div className="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-purple-500/50 shadow-2xl shadow-purple-500/20">
-              <img
-                src="/profile.jpg"
-                alt="Profile"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="absolute -top-2 -right-2 w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center shadow-lg">
-              <Sparkles className="w-6 h-6 text-white" />
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
-            <Badge className="mb-4 bg-purple-500/20 text-purple-300 border-purple-500/30 hover:bg-purple-500/30">
-              Available for Hire
-            </Badge>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-white via-purple-200 to-blue-200 bg-clip-text text-transparent"
-          >
-            Senior Full Stack Developer
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="text-xl md:text-2xl text-gray-300 mb-8"
-          >
-            Laravel Expert | Software Architect | Technical Instructor
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="text-lg text-gray-400 max-w-2xl mx-auto mb-12"
-          >
-            Building scalable, high-performance web applications with clean architecture and modern best practices.
-            Passionate about mentoring developers and creating impactful solutions.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="flex flex-wrap gap-4 justify-center"
-          >
-            <Button
-              size="lg"
-              className="bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white border-0 shadow-lg shadow-purple-500/25"
-              asChild
-            >
-              <a href="#projects">View Projects</a>
-            </Button>
-            <Button
-              size="lg"
-              className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white border-0 shadow-lg shadow-emerald-500/25"
-              asChild
-            >
-              <a href="#contact">Contact Me</a>
-            </Button>
-            <Button
-              size="lg"
-              className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white border-0 shadow-lg shadow-amber-500/25"
-              asChild
-            >
-              <a href="#">
-                <Download className="w-4 h-4 mr-2" />
-                Download CV
-              </a>
-            </Button>
-          </motion.div>
-
-          {/* Scroll Indicator */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-            className="absolute bottom-10 left-1/2 -translate-x-1/2"
-          >
+      {/* Hero Section - Split Layout */}
+      <SectionWrapper id="hero" className="min-h-screen flex items-center pt-20">
+        <div className="max-w-7xl mx-auto w-full relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left - Text Content */}
             <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ repeat: Infinity, duration: 2 }}
-              className="w-6 h-10 border-2 border-gray-600 rounded-full flex justify-center pt-2"
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              className="space-y-8"
             >
               <motion.div
-                animate={{ y: [0, 12, 0] }}
-                transition={{ repeat: Infinity, duration: 2 }}
-                className="w-1 h-2 bg-purple-500 rounded-full"
-              />
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20"
+              >
+                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                <span className="text-sm text-purple-300">Available for Hire</span>
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="text-5xl md:text-7xl font-bold leading-tight"
+              >
+                <span className="bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
+                  Senior Full Stack
+                </span>
+                <br />
+                <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
+                  Developer
+                </span>
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                className="text-xl md:text-2xl text-gray-300 font-light"
+              >
+                Laravel Expert | Software Architect | Technical Instructor
+              </motion.p>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="text-lg text-gray-400 leading-relaxed max-w-xl"
+              >
+                Building scalable, high-performance web applications with clean architecture and modern best practices.
+                Passionate about mentoring developers and creating impactful solutions.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+                className="flex flex-wrap gap-4"
+              >
+                <Button
+                  size="lg"
+                  className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white border-0 rounded-full px-8 shadow-lg shadow-purple-500/25 transition-all hover:scale-105"
+                  asChild
+                >
+                  <a href="#projects">
+                    View Projects
+                    <ChevronRight className="w-4 h-4 ml-2" />
+                  </a>
+                </Button>
+                <Button
+                  size="lg"
+                  className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white border-0 rounded-full px-8 shadow-lg shadow-emerald-500/25 transition-all hover:scale-105"
+                  asChild
+                >
+                  <a href="#contact">
+                    Contact Me
+                    <ChevronRight className="w-4 h-4 ml-2" />
+                  </a>
+                </Button>
+                <Button
+                  size="lg"
+                  className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white border-0 rounded-full px-8 shadow-lg shadow-amber-500/25 transition-all hover:scale-105"
+                  asChild
+                >
+                  <a href="#">
+                    <Download className="w-4 h-4 mr-2" />
+                    Download CV
+                  </a>
+                </Button>
+              </motion.div>
+
+              {/* Floating Tech Badges */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.8 }}
+                className="flex flex-wrap gap-3 pt-8"
+              >
+                {['PHP', 'Laravel', 'MySQL', 'React', 'Vue.js', 'Docker'].map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-4 py-2 text-sm rounded-full bg-white/5 border border-white/10 text-gray-300 hover:bg-purple-500/20 hover:border-purple-500/30 transition-all cursor-default"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </motion.div>
             </motion.div>
-          </motion.div>
-        </div>
-      </Section>
 
-      {/* About Section */}
-      <Section id="about" className="bg-gray-950/50">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
-              About Me
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded-full" />
-          </motion.div>
-
-          <Card className="bg-gray-900/50 border-gray-800 backdrop-blur-xl">
-            <CardContent className="p-8 md:p-12">
-              <div className="grid md:grid-cols-2 gap-8 items-center">
+            {/* Right - Profile Image */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.4, duration: 0.8 }}
+              className="relative flex justify-center items-center"
+            >
+              {/* Animated Glow Behind */}
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 rounded-full blur-3xl opacity-30 animate-pulse" />
+              
+              {/* Profile Image Container */}
+              <div className="relative w-80 h-80 md:w-96 md:h-96">
                 <motion.div
-                  initial={{ opacity: 0, x: -50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.2 }}
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  className="absolute inset-0 rounded-full border-2 border-dashed border-purple-500/30"
+                />
+                <div className="absolute inset-4 rounded-full border-2 border-dashed border-cyan-500/30" />
+                <div className="absolute inset-0 rounded-full overflow-hidden border-4 border-white/10 bg-white/5 backdrop-blur-sm">
+                  <img
+                    src="/profile.jpg"
+                    alt="Profile"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                {/* Floating Elements */}
+                <motion.div
+                  animate={{ y: [0, -20, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute -top-4 -right-4 p-4 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 shadow-2xl"
                 >
-                  <h3 className="text-2xl font-bold mb-4 text-white">Passionate Developer & Educator</h3>
-                  <p className="text-gray-300 mb-4 leading-relaxed">
-                    With over 8 years of experience in full-stack development, I specialize in building scalable,
-                    high-performance web applications using PHP and Laravel. My expertise spans from backend
-                    architecture to modern frontend technologies.
-                  </p>
-                  <p className="text-gray-300 mb-4 leading-relaxed">
-                    I'm deeply passionate about clean architecture, SOLID principles, and writing maintainable
-                    code that stands the test of time. Throughout my career, I've worked on enterprise-level
-                    projects, from ERP systems to SaaS platforms.
-                  </p>
-                  <p className="text-gray-300 mb-6 leading-relaxed">
-                    Beyond development, I'm committed to sharing knowledge. As a technical instructor and mentor,
-                    I've helped countless developers advance their careers and master modern web development
-                    practices.
-                  </p>
-                  <div className="flex flex-wrap gap-4">
-                    <div className="flex items-center gap-2 text-gray-400">
-                      <Briefcase className="w-5 h-5 text-purple-400" />
-                      <span>8+ Years Experience</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-gray-400">
-                      <Users className="w-5 h-5 text-blue-400" />
-                      <span>500+ Students Mentored</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-gray-400">
-                      <Award className="w-5 h-5 text-purple-400" />
-                      <span>50+ Projects Delivered</span>
-                    </div>
-                  </div>
+                  <Sparkles className="w-6 h-6 text-white" />
                 </motion.div>
-
                 <motion.div
-                  initial={{ opacity: 0, x: 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.3 }}
-                  className="grid grid-cols-2 gap-4"
+                  animate={{ y: [0, 20, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                  className="absolute -bottom-4 -left-4 p-4 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-500 shadow-2xl"
                 >
-                  {[
-                    { icon: <Code />, label: 'PHP Expert', color: 'from-purple-500 to-blue-500' },
-                    { icon: <Layout />, label: 'Laravel Pro', color: 'from-blue-500 to-cyan-500' },
-                    { icon: <Database />, label: 'Database Design', color: 'from-purple-500 to-pink-500' },
-                    { icon: <GraduationCap />, label: 'Mentor', color: 'from-cyan-500 to-blue-500' }
-                  ].map((item, index) => (
-                    <Card
-                      key={index}
-                      className="bg-gradient-to-br from-gray-800/50 to-gray-900/50 border-gray-700/50 hover:border-purple-500/50 transition-all hover:scale-105"
-                    >
-                      <CardContent className="p-6 text-center">
-                        <div className={`w-12 h-12 mx-auto mb-3 rounded-lg bg-gradient-to-br ${item.color} flex items-center justify-center`}>
-                          {item.icon}
-                        </div>
-                        <p className="text-sm font-medium text-gray-300">{item.label}</p>
-                      </CardContent>
-                    </Card>
-                  ))}
+                  <Code className="w-6 h-6 text-white" />
                 </motion.div>
               </div>
-            </CardContent>
-          </Card>
+            </motion.div>
+          </div>
         </div>
-      </Section>
+      </SectionWrapper>
 
-      {/* Skills Section */}
-      <Section id="skills">
-        <div className="max-w-6xl mx-auto">
+      {/* About Section */}
+      <SectionWrapper id="about" className="bg-gradient-to-b from-transparent to-purple-500/5">
+        <div className="max-w-6xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
-              Skills & Expertise
+            <Badge className="mb-4 bg-purple-500/10 text-purple-300 border-purple-500/20">
+              About Me
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
+              Passionate Developer & Educator
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded-full" />
+            <div className="w-32 h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 mx-auto rounded-full" />
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <GlassCard className="p-8 md:p-12">
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <motion.div
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
+                className="space-y-6"
+              >
+                <p className="text-gray-300 text-lg leading-relaxed">
+                  With over 8 years of experience in full-stack development, I specialize in building scalable,
+                  high-performance web applications using PHP and Laravel. My expertise spans from backend
+                  architecture to modern frontend technologies.
+                </p>
+                <p className="text-gray-300 text-lg leading-relaxed">
+                  I'm deeply passionate about clean architecture, SOLID principles, and writing maintainable
+                  code that stands the test of time. Throughout my career, I've worked on enterprise-level
+                  projects, from ERP systems to SaaS platforms.
+                </p>
+                <p className="text-gray-300 text-lg leading-relaxed">
+                  Beyond development, I'm committed to sharing knowledge. As a technical instructor and mentor,
+                  I've helped countless developers advance their careers and master modern web development
+                  practices.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.3 }}
+                className="grid grid-cols-2 gap-4"
+              >
+                {[
+                  { icon: <Briefcase className="w-6 h-6" />, label: '8+ Years', sublabel: 'Experience', gradient: 'from-purple-500 to-pink-500' },
+                  { icon: <Users className="w-6 h-6" />, label: '500+', sublabel: 'Students', gradient: 'from-cyan-500 to-blue-500' },
+                  { icon: <Award className="w-6 h-6" />, label: '50+', sublabel: 'Projects', gradient: 'from-green-500 to-emerald-500' },
+                  { icon: <Star className="w-6 h-6" />, label: 'Expert', sublabel: 'Developer', gradient: 'from-orange-500 to-red-500' }
+                ].map((item, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.4 + index * 0.1 }}
+                    whileHover={{ scale: 1.05, y: -5 }}
+                    className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition-all cursor-default group"
+                  >
+                    <div className={`w-12 h-12 mb-4 rounded-xl bg-gradient-to-br ${item.gradient} flex items-center justify-center text-white shadow-lg`}>
+                      {item.icon}
+                    </div>
+                    <div className="text-2xl font-bold text-white mb-1">{item.label}</div>
+                    <div className="text-sm text-gray-400">{item.sublabel}</div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </div>
+          </GlassCard>
+        </div>
+      </SectionWrapper>
+
+      {/* Skills Section */}
+      <SectionWrapper id="skills">
+        <div className="max-w-7xl mx-auto relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <Badge className="mb-4 bg-purple-500/10 text-purple-300 border-purple-500/20">
+              Skills & Expertise
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
+              Technical Skills
+            </h2>
+            <div className="w-32 h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 mx-auto rounded-full" />
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {skills.map((skill, index) => (
               <motion.div
                 key={index}
@@ -572,87 +676,106 @@ export default function Portfolio() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
+                whileHover={{ scale: 1.05, y: -5 }}
               >
-                <Card className="bg-gray-900/50 border-gray-800 backdrop-blur-xl hover:border-purple-500/50 transition-all hover:scale-105">
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500/20 to-blue-500/20 flex items-center justify-center text-purple-400">
-                          {skill.icon}
-                        </div>
-                        <span className="font-semibold text-white">{skill.name}</span>
+                <GlassCard className="p-6 group">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center text-purple-400 group-hover:from-purple-500/30 group-hover:to-pink-500/30 transition-all">
+                        {skill.icon}
                       </div>
-                      <span className="text-purple-400 font-bold">{skill.level}%</span>
+                      <div>
+                        <div className="font-semibold text-white">{skill.name}</div>
+                        <div className="text-xs text-gray-400">{skill.category}</div>
+                      </div>
                     </div>
-                    <Progress value={skill.level} className="h-2 bg-gray-800" />
-                  </CardContent>
-                </Card>
+                    <span className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+                      {skill.level}%
+                    </span>
+                  </div>
+                  <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${skill.level}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1, delay: index * 0.1 }}
+                      className="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 rounded-full"
+                    />
+                  </div>
+                </GlassCard>
               </motion.div>
             ))}
           </div>
         </div>
-      </Section>
+      </SectionWrapper>
 
       {/* Experience Section */}
-      <Section id="experience" className="bg-gray-950/50">
-        <div className="max-w-4xl mx-auto">
+      <SectionWrapper id="experience" className="bg-gradient-to-b from-transparent to-purple-500/5">
+        <div className="max-w-4xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+            <Badge className="mb-4 bg-purple-500/10 text-purple-300 border-purple-500/20">
               Experience
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
+              Professional Journey
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded-full" />
+            <div className="w-32 h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 mx-auto rounded-full" />
           </motion.div>
 
-          <div className="space-y-6">
+          <div className="relative">
+            {/* Timeline Line */}
+            <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-purple-500 via-pink-500 to-cyan-500" />
+
             {experiences.map((exp, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
+                className={`relative mb-12 md:mb-16 ${index % 2 === 0 ? 'md:pr-1/2' : 'md:pl-1/2 md:ml-auto'}`}
               >
-                <Card className="bg-gray-900/50 border-gray-800 backdrop-blur-xl hover:border-purple-500/50 transition-all">
-                  <CardContent className="p-6 md:p-8">
-                    <div className="flex flex-col md:flex-row md:items-center gap-4 mb-4">
-                      <Badge className="w-fit bg-gradient-to-r from-purple-500/20 to-blue-500/20 text-purple-300 border-purple-500/30">
-                        {exp.year}
-                      </Badge>
-                      <div>
-                        <h3 className="text-xl font-bold text-white">{exp.title}</h3>
-                        <p className="text-purple-400">{exp.company}</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-300 leading-relaxed">{exp.description}</p>
-                  </CardContent>
-                </Card>
+                {/* Timeline Node */}
+                <div className="absolute left-0 md:left-1/2 top-0 w-4 h-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-purple-500 to-cyan-500 shadow-lg shadow-purple-500/50 z-10" />
+                
+                <GlassCard className={`p-8 ml-8 md:ml-0 ${index % 2 === 0 ? 'md:mr-12' : 'md:ml-12'} group hover:scale-105 transition-all duration-300`}>
+                  <Badge className={`mb-4 bg-gradient-to-r ${index % 2 === 0 ? 'from-purple-500/20 to-pink-500/20' : 'from-cyan-500/20 to-blue-500/20'} text-purple-300 border-purple-500/30`}>
+                    {exp.year}
+                  </Badge>
+                  <h3 className="text-2xl font-bold text-white mb-2">{exp.title}</h3>
+                  <p className="text-purple-400 mb-4">{exp.company}</p>
+                  <p className="text-gray-300 leading-relaxed">{exp.description}</p>
+                </GlassCard>
               </motion.div>
             ))}
           </div>
         </div>
-      </Section>
+      </SectionWrapper>
 
-      {/* Projects Section */}
-      <Section id="projects">
-        <div className="max-w-7xl mx-auto">
+      {/* Projects Section - Bento Grid */}
+      <SectionWrapper id="projects">
+        <div className="max-w-7xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
-              Featured Projects
+            <Badge className="mb-4 bg-purple-500/10 text-purple-300 border-purple-500/20">
+              Projects
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
+              Featured Work
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded-full" />
+            <div className="w-32 h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 mx-auto rounded-full" />
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {projects.map((project, index) => (
               <motion.div
                 key={index}
@@ -660,133 +783,162 @@ export default function Portfolio() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -5 }}
+                whileHover={{ y: -10 }}
+                className="group"
               >
-                <Card className="bg-gray-900/50 border-gray-800 backdrop-blur-xl hover:border-purple-500/50 transition-all overflow-hidden h-full flex flex-col">
-                  <div className="h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center text-6xl">
-                    {project.image}
+                <GlassCard className="overflow-hidden h-full flex flex-col">
+                  <div className={`h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center text-7xl relative overflow-hidden`}>
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                      className="absolute inset-0 opacity-20"
+                      style={{
+                        backgroundImage: `conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,0.1) 90deg, transparent 180deg)`,
+                        backgroundSize: '200% 200%'
+                      }}
+                    />
+                    <span className="relative z-10">{project.image}</span>
                   </div>
-                  <CardHeader>
-                    <CardTitle className="text-white">{project.title}</CardTitle>
-                    <CardDescription className="text-gray-400">{project.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent className="flex-1">
+                  <div className="p-6 flex-1 flex flex-col">
+                    <h3 className="text-xl font-bold text-white mb-3">{project.title}</h3>
+                    <p className="text-gray-400 mb-4 flex-1">{project.description}</p>
+                    
                     <div className="flex flex-wrap gap-2 mb-4">
                       {project.technologies.map((tech, i) => (
-                        <Badge key={i} variant="secondary" className="bg-purple-500/10 text-purple-300 border-purple-500/20">
+                        <span
+                          key={i}
+                          className="px-3 py-1 text-xs rounded-full bg-white/5 border border-white/10 text-gray-300 hover:bg-purple-500/20 hover:border-purple-500/30 transition-all"
+                        >
                           {tech}
-                        </Badge>
+                        </span>
                       ))}
                     </div>
-                    <div className="space-y-2">
+
+                    <div className="space-y-2 mb-6">
                       {project.features.slice(0, 3).map((feature, i) => (
                         <div key={i} className="flex items-center gap-2 text-sm text-gray-400">
-                          <div className="w-1.5 h-1.5 rounded-full bg-purple-500" />
+                          <div className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-purple-500 to-cyan-500" />
                           {feature}
                         </div>
                       ))}
                     </div>
-                  </CardContent>
-                  <CardFooter className="flex gap-2">
-                    <Button size="sm" variant="outline" className="flex-1 border-gray-700 text-gray-300 hover:bg-gray-800" asChild>
-                      <a href={project.github} target="_blank" rel="noopener noreferrer">
-                        <Github className="w-4 h-4 mr-2" />
-                        GitHub
-                      </a>
-                    </Button>
-                    <Button size="sm" className="flex-1 bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600" asChild>
-                      <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="w-4 h-4 mr-2" />
-                        Demo
-                      </a>
-                    </Button>
-                  </CardFooter>
-                </Card>
+
+                    <div className="flex gap-3">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="flex-1 border-white/10 text-gray-300 hover:bg-purple-500/20 hover:border-purple-500/30 rounded-xl"
+                        asChild
+                      >
+                        <a href={project.github} target="_blank" rel="noopener noreferrer">
+                          <Github className="w-4 h-4 mr-2" />
+                          GitHub
+                        </a>
+                      </Button>
+                      <Button
+                        size="sm"
+                        className={`flex-1 bg-gradient-to-r ${project.gradient} hover:opacity-90 text-white border-0 rounded-xl`}
+                        asChild
+                      >
+                        <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                          <ExternalLink className="w-4 h-4 mr-2" />
+                          Demo
+                        </a>
+                      </Button>
+                    </div>
+                  </div>
+                </GlassCard>
               </motion.div>
             ))}
           </div>
         </div>
-      </Section>
+      </SectionWrapper>
 
-      {/* GitHub Section */}
-      <Section id="github" className="bg-gray-950/50">
-        <div className="max-w-6xl mx-auto">
+      {/* GitHub Stats */}
+      <SectionWrapper id="github" className="bg-gradient-to-b from-transparent to-purple-500/5">
+        <div className="max-w-6xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+            <Badge className="mb-4 bg-purple-500/10 text-purple-300 border-purple-500/20">
               GitHub Stats
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
+              Open Source
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded-full" />
+            <div className="w-32 h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 mx-auto rounded-full" />
           </motion.div>
 
-          <Card className="bg-gray-900/50 border-gray-800 backdrop-blur-xl mb-8">
-            <CardContent className="p-8">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                {[
-                  { icon: <Github className="w-6 h-6" />, label: 'Repositories', value: githubStats.repos },
-                  { icon: <Star className="w-6 h-6" />, label: 'Stars', value: githubStats.stars },
-                  { icon: <GitFork className="w-6 h-6" />, label: 'Forks', value: githubStats.forks },
-                  { icon: <Eye className="w-6 h-6" />, label: 'Contributions', value: githubStats.contributions }
-                ].map((stat, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="text-center"
-                  >
-                    <div className="text-purple-400 mb-2 flex justify-center">{stat.icon}</div>
-                    <div className="text-3xl font-bold text-white mb-1">
-                      <AnimatedCounter value={stat.value} />
-                    </div>
-                    <div className="text-gray-400 text-sm">{stat.label}</div>
-                  </motion.div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+          <div className="grid md:grid-cols-4 gap-6 mb-8">
+            {[
+              { icon: <Github className="w-6 h-6" />, label: 'Repositories', value: githubStats.repos, gradient: 'from-purple-500 to-pink-500' },
+              { icon: <Star className="w-6 h-6" />, label: 'Stars', value: githubStats.stars, gradient: 'from-yellow-500 to-orange-500' },
+              { icon: <GitFork className="w-6 h-6" />, label: 'Forks', value: githubStats.forks, gradient: 'from-cyan-500 to-blue-500' },
+              { icon: <Eye className="w-6 h-6" />, label: 'Contributions', value: githubStats.contributions, gradient: 'from-green-500 to-emerald-500' }
+            ].map((stat, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                whileHover={{ scale: 1.05, y: -5 }}
+                className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition-all cursor-default group"
+              >
+                <div className={`w-12 h-12 mb-4 mx-auto rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform`}>
+                  {stat.icon}
+                </div>
+                <div className="text-3xl font-bold text-white mb-1 text-center">
+                  <AnimatedCounter value={stat.value} />
+                </div>
+                <div className="text-sm text-gray-400 text-center">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
 
-          <Card className="bg-gray-900/50 border-gray-800 backdrop-blur-xl">
-            <CardHeader>
-              <CardTitle className="text-white">Top Languages</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-3">
-                {githubStats.languages.map((lang, index) => (
-                  <Badge
-                    key={index}
-                    className="bg-gradient-to-r from-purple-500/20 to-blue-500/20 text-purple-300 border-purple-500/30 text-sm py-2 px-4"
-                  >
-                    {lang}
-                  </Badge>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+          <GlassCard className="p-8">
+            <h3 className="text-xl font-bold text-white mb-6 text-center">Top Languages</h3>
+            <div className="flex flex-wrap justify-center gap-4">
+              {githubStats.languages.map((lang, index) => (
+                <motion.span
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  whileHover={{ scale: 1.1 }}
+                  className="px-6 py-3 rounded-full bg-gradient-to-r from-purple-500/20 to-cyan-500/20 border border-purple-500/30 text-purple-300 cursor-default"
+                >
+                  {lang}
+                </motion.span>
+              ))}
+            </div>
+          </GlassCard>
         </div>
-      </Section>
+      </SectionWrapper>
 
       {/* Services Section */}
-      <Section id="services">
-        <div className="max-w-6xl mx-auto">
+      <SectionWrapper id="services">
+        <div className="max-w-7xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+            <Badge className="mb-4 bg-purple-500/10 text-purple-300 border-purple-500/20">
               Services
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
+              What I Offer
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded-full" />
+            <div className="w-32 h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 mx-auto rounded-full" />
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service, index) => (
               <motion.div
                 key={index}
@@ -794,111 +946,121 @@ export default function Portfolio() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -5 }}
+                whileHover={{ y: -10, scale: 1.02 }}
               >
-                <Card className="bg-gray-900/50 border-gray-800 backdrop-blur-xl hover:border-purple-500/50 transition-all h-full">
-                  <CardContent className="p-6">
-                    <div className="w-16 h-16 mb-4 rounded-xl bg-gradient-to-br from-purple-500/20 to-blue-500/20 flex items-center justify-center text-purple-400">
-                      {service.icon}
-                    </div>
-                    <h3 className="text-xl font-bold text-white mb-3">{service.title}</h3>
-                    <p className="text-gray-400 leading-relaxed">{service.description}</p>
-                  </CardContent>
-                </Card>
+                <GlassCard className="p-8 h-full group">
+                  <motion.div
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                    className={`w-16 h-16 mb-6 rounded-2xl bg-gradient-to-br ${service.gradient} flex items-center justify-center text-white shadow-lg`}
+                  >
+                    {service.icon}
+                  </motion.div>
+                  <h3 className="text-2xl font-bold text-white mb-4">{service.title}</h3>
+                  <p className="text-gray-400 leading-relaxed">{service.description}</p>
+                </GlassCard>
               </motion.div>
             ))}
           </div>
         </div>
-      </Section>
+      </SectionWrapper>
 
       {/* Contact Section */}
-      <Section id="contact">
-        <div className="max-w-4xl mx-auto">
+      <SectionWrapper id="contact" className="bg-gradient-to-b from-transparent to-purple-500/5">
+        <div className="max-w-4xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
-              Get In Touch
+            <Badge className="mb-4 bg-purple-500/10 text-purple-300 border-purple-500/20">
+              Contact
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
+              Let's Work Together
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded-full mb-6" />
+            <div className="w-32 h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 mx-auto rounded-full mb-6" />
             <p className="text-gray-400 text-lg">Have a project in mind? Let's discuss how we can work together.</p>
           </motion.div>
 
-          <Card className="bg-gray-900/50 border-gray-800 backdrop-blur-xl mb-8">
-            <CardContent className="p-8">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Name</label>
-                    <Input
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Your name"
-                      className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-purple-500"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Email</label>
-                    <Input
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="your.email@example.com"
-                      className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-purple-500"
-                      required
-                    />
-                  </div>
-                </div>
+          <GlassCard className="p-8 md:p-12 mb-8">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Subject</label>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">Name</label>
                   <Input
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="Project inquiry"
-                    className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-purple-500"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="Your name"
+                    className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-purple-500/50 rounded-xl"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Message</label>
-                  <Textarea
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tell me about your project..."
-                    rows={6}
-                    className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-purple-500"
+                  <label className="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                  <Input
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="your.email@example.com"
+                    className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-purple-500/50 rounded-xl"
                     required
                   />
                 </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Subject</label>
+                <Input
+                  value={formData.subject}
+                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                  placeholder="Project inquiry"
+                  className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-purple-500/50 rounded-xl"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                <Textarea
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder="Tell me about your project..."
+                  rows={6}
+                  className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-purple-500/50 rounded-xl"
+                  required
+                />
+              </div>
 
-                {submitStatus === 'success' && (
-                  <div className="p-4 bg-emerald-500/20 border border-emerald-500/50 rounded-lg text-emerald-300">
-                    Thank you! Your message has been sent successfully.
-                  </div>
-                )}
-
-                {submitStatus === 'error' && (
-                  <div className="p-4 bg-red-500/20 border border-red-500/50 rounded-lg text-red-300">
-                    Oops! Something went wrong. Please try again later.
-                  </div>
-                )}
-
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={isSubmitting}
-                  className="w-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white border-0 disabled:opacity-50"
+              {submitStatus === 'success' && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-300"
                 >
-                  {isSubmitting ? 'Sending...' : 'Send Message'}
-                  <ArrowUpRight className="w-4 h-4 ml-2" />
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
+                  Thank you! Your message has been sent successfully.
+                </motion.div>
+              )}
+
+              {submitStatus === 'error' && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-300"
+                >
+                  Oops! Something went wrong. Please try again later.
+                </motion.div>
+              )}
+
+              <Button
+                type="submit"
+                size="lg"
+                disabled={isSubmitting}
+                className="w-full bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 hover:opacity-90 text-white border-0 rounded-xl py-6 text-lg shadow-lg shadow-purple-500/25 disabled:opacity-50 transition-all hover:scale-[1.02]"
+              >
+                {isSubmitting ? 'Sending...' : 'Send Message'}
+                <ArrowUpRight className="w-5 h-5 ml-2" />
+              </Button>
+            </form>
+          </GlassCard>
 
           <div className="flex flex-wrap justify-center gap-4">
             {[
@@ -914,8 +1076,8 @@ export default function Portfolio() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                whileHover={{ scale: 1.05 }}
-                className="flex items-center gap-2 px-6 py-3 bg-gray-900/50 border border-gray-800 rounded-lg text-gray-300 hover:text-white hover:border-purple-500/50 transition-all"
+                whileHover={{ scale: 1.05, y: -5 }}
+                className="flex items-center gap-3 px-8 py-4 rounded-2xl bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-purple-500/30 hover:bg-purple-500/10 transition-all"
               >
                 {social.icon}
                 {social.label}
@@ -923,14 +1085,14 @@ export default function Portfolio() {
             ))}
           </div>
         </div>
-      </Section>
+      </SectionWrapper>
 
       {/* Footer */}
-      <footer className="bg-gray-950 border-t border-gray-800 mt-20">
-        <div className="max-w-6xl mx-auto px-4 py-12">
+      <footer className="relative z-10 border-t border-white/5 bg-[#050816]">
+        <div className="max-w-6xl mx-auto px-6 py-12">
           <div className="grid md:grid-cols-3 gap-8 mb-8">
             <div>
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-4">
+              <h3 className="text-2xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent mb-4">
                 Dev<span className="text-white">Portfolio</span>
               </h3>
               <p className="text-gray-400">Building exceptional web experiences with modern technologies.</p>
@@ -949,29 +1111,29 @@ export default function Portfolio() {
               <div className="flex gap-4">
                 <motion.a
                   href="https://github.com/ahmedmohamed987?tab=repositories"
-                  whileHover={{ scale: 1.1 }}
-                  className="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-purple-500/20 transition-all"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-purple-500/30 hover:bg-purple-500/10 transition-all"
                 >
                   <Github className="w-5 h-5" />
                 </motion.a>
                 <motion.a
                   href="https://www.linkedin.com/in/ahmed-mohamed-890430227/"
-                  whileHover={{ scale: 1.1 }}
-                  className="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-purple-500/20 transition-all"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-purple-500/30 hover:bg-purple-500/10 transition-all"
                 >
                   <Linkedin className="w-5 h-5" />
                 </motion.a>
                 <motion.a
                   href="mailto:ahmed.201900084@gmail.com"
-                  whileHover={{ scale: 1.1 }}
-                  className="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-purple-500/20 transition-all"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-purple-500/30 hover:bg-purple-500/10 transition-all"
                 >
                   <Mail className="w-5 h-5" />
                 </motion.a>
               </div>
             </div>
           </div>
-          <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
+          <div className="border-t border-white/5 pt-8 text-center text-gray-400">
             <p>&copy; 2024 DevPortfolio. All rights reserved. Built with Next.js, Tailwind CSS, and Framer Motion.</p>
           </div>
         </div>
