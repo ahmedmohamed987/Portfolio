@@ -304,8 +304,13 @@ export default function Portfolio() {
     setIsSubmitting(true)
     setSubmitStatus('idle')
 
+    console.log('=== Submitting Form ===')
+    console.log('Form Data:', formData)
+
     try {
       // Using our own API endpoint
+      console.log('Sending request to /api/contact...')
+
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
@@ -319,20 +324,25 @@ export default function Portfolio() {
         }),
       })
 
+      console.log('Response status:', response.status)
+
       const result = await response.json()
+      console.log('Response result:', result)
 
       if (response.ok) {
+        console.log('✅ Form submitted successfully')
         setSubmitStatus('success')
         setFormData({ name: '', email: '', subject: '', message: '' })
       } else {
-        console.error('API Error:', result.error)
+        console.error('❌ API Error:', result.error)
         setSubmitStatus('error')
       }
     } catch (error) {
-      console.error('Form submission error:', error)
+      console.error('❌ Form submission error:', error)
       setSubmitStatus('error')
     } finally {
       setIsSubmitting(false)
+      console.log('=== Form submission completed ===')
     }
   }
 

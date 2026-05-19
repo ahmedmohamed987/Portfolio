@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Contact Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0B1120;
+            color: #F8FAFC;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 30px;
+        }
+        h1 {
+            color: #D4A373;
+            margin-bottom: 20px;
+            font-size: 24px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #CBD5E1;
+            font-size: 14px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            color: #F8FAFC;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #D4A373;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #D4A373, #C89B6D);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 163, 115, 0.3);
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .message {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+        .message.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #6EE7B7;
+        }
+        .message.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #FCA5A5;
+        }
+        .logs {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .logs h3 {
+            color: #D4A373;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .log-entry.error {
+            color: #FCA5A5;
+        }
+        .log-entry.success {
+            color: #6EE7B7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📧 اختبار فورم التواصل</h1>
+        <p style="text-align: center; margin-bottom: 20px; color: #94A3B8; font-size: 14px;">
+            هذا فورم اختبار للتأكد من عمل الإرسال
+        </p>
+
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name">الاسم *</label>
+                <input type="text" id="name" name="name" required placeholder="أدخل اسمك">
+            </div>
+            <div class="form-group">
+                <label for="email">الإيميل *</label>
+                <input type="email" id="email" name="email" required placeholder="أدخل إيميلك">
+            </div>
+            <div class="form-group">
+                <label for="subject">الموضوع *</label>
+                <input type="text" id="subject" name="subject" required placeholder="موضوع الرسالة">
+            </div>
+            <div class="form-group">
+                <label for="message">الرسالة *</label>
+                <textarea id="message" name="message" required placeholder="اكتب رسالتك هنا..."></textarea>
+            </div>
+            <button type="submit" id="submitBtn">
+                إرسال الرسالة
+            </button>
+        </form>
+
+        <div id="successMessage" class="message success">
+            ✅ تم الإرسال بنجاح! تحقق من إيميلك.
+        </div>
+        <div id="errorMessage" class="message error">
+            ❌ حدث خطأ! راجع التفاصيل بالأسفل.
+        </div>
+
+        <div class="logs">
+            <h3>📋 Logs:</h3>
+            <div id="logs"></div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const logsDiv = document.getElementById('logs');
+
+        function addLog(message, type = 'info') {
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logsDiv.appendChild(entry);
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+        }
+
+        async function handleSubmit(e) {
+            e.preventDefault();
+
+            // Reset UI
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            logsDiv.innerHTML = '';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'جاري الإرسال...';
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            addLog('جاري إرسال الفورم...', 'info');
+            addLog(`البيانات: ${JSON.stringify(formData)}`, 'info');
+
+            try {
+                addLog('جاري الاتصال بـ /api/contact...', 'info');
+
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                addLog(`تم استلام الرد: Status ${response.status}`, 'info');
+
+                const result = await response.json();
+                addLog(`الرد: ${JSON.stringify(result)}`, 'info');
+
+                if (response.ok) {
+                    addLog('✅ تم الإرسال بنجاح!', 'success');
+                    successMessage.style.display = 'block';
+                    form.reset();
+                } else {
+                    addLog(`❌ خطأ من السيرفر: ${result.error}`, 'error');
+                    errorMessage.style.display = 'block';
+                    errorMessage.textContent = `❌ خطأ: ${result.error}`;
+                }
+            } catch (error) {
+                addLog(`❌ حدث خطأ: ${error.message}`, 'error');
+                errorMessage.style.display = 'block';
+                errorMessage.textContent = `❌ خطأ: ${error.message}`;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'إرسال الرسالة';
+            }
+        }
+
+        form.addEventListener('submit', handleSubmit);
+        addLog('الفورم جاهز للاستخدام', 'info');
+    </script>
+</body>
+</html>
