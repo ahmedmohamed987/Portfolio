@@ -59,38 +59,29 @@ const experiences = [
 
 const projects = [
   {
-    title: 'Enterprise ERP System',
-    description: 'Comprehensive enterprise resource planning system with inventory management, accounting, and HR modules.',
-    technologies: ['Laravel', 'MySQL', 'Vue.js', 'Docker'],
-    features: ['Multi-tenant architecture', 'Role-based access control', 'Real-time notifications', 'Advanced reporting'],
-    github: '#',
+    title: 'Abraj - Hotel Booking Platform',
+    description: 'Large-scale hotel booking platform with integrated payment services and multiple API providers.',
+    technologies: ['Laravel', 'MySQL', 'TBO API', 'WebBeds API'],
+    features: ['Backend API development', 'TBO & WebBeds integration', 'Amazon Payment Services', 'Performance optimization'],
+    github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
-    image: '🏢'
+    image: '🏨'
   },
   {
     title: 'Appointment Booking System',
     description: 'Scheduling platform for service-based businesses with calendar integration and automated reminders.',
     technologies: ['Laravel', 'React', 'MySQL', 'Twilio'],
     features: ['Calendar sync', 'SMS/email reminders', 'Payment integration', 'Client portal'],
-    github: '#',
+    github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
     image: '📅'
-  },
-  {
-    title: 'HR Management Dashboard',
-    description: 'Complete HR management solution with employee onboarding, leave management, and performance tracking.',
-    technologies: ['Laravel', 'Vue.js', 'MySQL', 'Redis'],
-    features: ['Employee database', 'Leave management', 'Performance reviews', 'Document management'],
-    github: '#',
-    demo: '#',
-    image: '👥'
   },
   {
     title: 'E-commerce Platform',
     description: 'Full-featured online store with product catalog, shopping cart, and payment gateway integration.',
     technologies: ['Laravel', 'MySQL', 'Stripe', 'Redis'],
     features: ['Product management', 'Shopping cart', 'Multiple payment gateways', 'Order tracking'],
-    github: '#',
+    github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
     image: '🛒'
   },
@@ -99,7 +90,7 @@ const projects = [
     description: 'Educational platform for creating and delivering online courses with progress tracking and certifications.',
     technologies: ['Laravel', 'Vue.js', 'MySQL', 'AWS S3'],
     features: ['Course creation', 'Video streaming', 'Quizzes & assignments', 'Certificates'],
-    github: '#',
+    github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
     image: '📚'
   },
@@ -108,7 +99,7 @@ const projects = [
     description: 'Scalable API backend service with authentication, rate limiting, and comprehensive documentation.',
     technologies: ['Laravel', 'MySQL', 'Redis', 'Docker'],
     features: ['JWT authentication', 'Rate limiting', 'API documentation', 'Analytics dashboard'],
-    github: '#',
+    github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
     image: '⚡'
   }
@@ -147,26 +138,7 @@ const services = [
   }
 ]
 
-const testimonials = [
-  {
-    name: 'Ahmed Mohamed',
-    role: 'CTO, Tech Startup',
-    content: 'An exceptional developer who delivers clean, maintainable code. His expertise in Laravel is unmatched and he always exceeds expectations.',
-    avatar: '👨‍💼'
-  },
-  {
-    name: 'Sara Ali',
-    role: 'Product Manager',
-    content: 'Working with him was a game-changer for our team. He not only built amazing features but also mentored junior developers effectively.',
-    avatar: '👩‍💻'
-  },
-  {
-    name: 'Omar Hassan',
-    role: 'Founder, Agency',
-    content: 'His attention to detail and commitment to quality is remarkable. Every project he delivers is production-ready and highly scalable.',
-    avatar: '👨‍🎓'
-  }
-]
+
 
 const githubStats = {
   repos: 50,
@@ -268,6 +240,41 @@ function AnimatedCounter({ value, suffix = '' }: { value: number, suffix?: strin
 export default function Portfolio() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const { scrollYProgress } = useScroll()
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: ''
+  })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+    setSubmitStatus('idle')
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      })
+
+      if (response.ok) {
+        setSubmitStatus('success')
+        setFormData({ name: '', email: '', subject: '', message: '' })
+      } else {
+        setSubmitStatus('error')
+      }
+    } catch (error) {
+      setSubmitStatus('error')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-white">
@@ -290,7 +297,7 @@ export default function Portfolio() {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex gap-6">
-            {['About', 'Skills', 'Experience', 'Projects', 'Services', 'Testimonials', 'Contact'].map((item) => (
+            {['About', 'Skills', 'Experience', 'Projects', 'Services', 'Contact'].map((item) => (
               <motion.a
                 key={item}
                 href={`#${item.toLowerCase()}`}
@@ -320,7 +327,7 @@ export default function Portfolio() {
             className="md:hidden bg-gray-950/95 backdrop-blur-xl border-t border-gray-800/50"
           >
             <div className="flex flex-col gap-4 p-4">
-              {['About', 'Skills', 'Experience', 'Projects', 'Services', 'Testimonials', 'Contact'].map((item) => (
+              {['About', 'Skills', 'Experience', 'Projects', 'Services', 'Contact'].map((item) => (
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
@@ -415,16 +422,14 @@ export default function Portfolio() {
             </Button>
             <Button
               size="lg"
-              variant="outline"
-              className="border-purple-500/50 text-white hover:bg-purple-500/10"
+              className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white border-0 shadow-lg shadow-emerald-500/25"
               asChild
             >
               <a href="#contact">Contact Me</a>
             </Button>
             <Button
               size="lg"
-              variant="outline"
-              className="border-gray-600 text-gray-300 hover:bg-gray-800"
+              className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white border-0 shadow-lg shadow-amber-500/25"
               asChild
             >
               <a href="#">
@@ -806,52 +811,6 @@ export default function Portfolio() {
         </div>
       </Section>
 
-      {/* Testimonials Section */}
-      <Section id="testimonials" className="bg-gray-950/50">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
-              Testimonials
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded-full" />
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -5 }}
-              >
-                <Card className="bg-gray-900/50 border-gray-800 backdrop-blur-xl hover:border-purple-500/50 transition-all h-full">
-                  <CardContent className="p-6">
-                    <div className="text-4xl mb-4">💬</div>
-                    <p className="text-gray-300 mb-6 leading-relaxed italic">"{testimonial.content}"</p>
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500/20 to-blue-500/20 flex items-center justify-center text-2xl">
-                        {testimonial.avatar}
-                      </div>
-                      <div>
-                        <p className="font-semibold text-white">{testimonial.name}</p>
-                        <p className="text-sm text-gray-400">{testimonial.role}</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </Section>
-
       {/* Contact Section */}
       <Section id="contact">
         <div className="max-w-4xl mx-auto">
@@ -870,45 +829,71 @@ export default function Portfolio() {
 
           <Card className="bg-gray-900/50 border-gray-800 backdrop-blur-xl mb-8">
             <CardContent className="p-8">
-              <form className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-gray-300 mb-2">Name</label>
                     <Input
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Your name"
                       className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-purple-500"
+                      required
                     />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-300 mb-2">Email</label>
                     <Input
                       type="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="your.email@example.com"
                       className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-purple-500"
+                      required
                     />
                   </div>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-2">Subject</label>
                   <Input
+                    value={formData.subject}
+                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     placeholder="Project inquiry"
                     className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-purple-500"
+                    required
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-2">Message</label>
                   <Textarea
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Tell me about your project..."
                     rows={6}
                     className="bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 focus:border-purple-500"
+                    required
                   />
                 </div>
+
+                {submitStatus === 'success' && (
+                  <div className="p-4 bg-emerald-500/20 border border-emerald-500/50 rounded-lg text-emerald-300">
+                    Thank you! Your message has been sent successfully.
+                  </div>
+                )}
+
+                {submitStatus === 'error' && (
+                  <div className="p-4 bg-red-500/20 border border-red-500/50 rounded-lg text-red-300">
+                    Oops! Something went wrong. Please try again later.
+                  </div>
+                )}
+
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white border-0"
+                  disabled={isSubmitting}
+                  className="w-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white border-0 disabled:opacity-50"
                 >
-                  Send Message
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
                   <ArrowUpRight className="w-4 h-4 ml-2" />
                 </Button>
               </form>
@@ -917,10 +902,10 @@ export default function Portfolio() {
 
           <div className="flex flex-wrap justify-center gap-4">
             {[
-              { icon: <Mail />, label: 'Email', href: 'mailto:contact@example.com' },
-              { icon: <Github />, label: 'GitHub', href: '#' },
-              { icon: <Linkedin />, label: 'LinkedIn', href: '#' },
-              { icon: <MessageSquare />, label: 'WhatsApp', href: '#' }
+              { icon: <Mail />, label: 'Email', href: 'mailto:ahmed.201900084@gmail.com' },
+              { icon: <Github />, label: 'GitHub', href: 'https://github.com/ahmedmohamed987?tab=repositories' },
+              { icon: <Linkedin />, label: 'LinkedIn', href: 'https://www.linkedin.com/in/ahmed-mohamed-890430227/' },
+              { icon: <MessageSquare />, label: 'WhatsApp', href: 'https://wa.me/201141367100' }
             ].map((social, index) => (
               <motion.a
                 key={index}
@@ -963,21 +948,21 @@ export default function Portfolio() {
               <h4 className="font-semibold text-white mb-4">Connect</h4>
               <div className="flex gap-4">
                 <motion.a
-                  href="#"
+                  href="https://github.com/ahmedmohamed987?tab=repositories"
                   whileHover={{ scale: 1.1 }}
                   className="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-purple-500/20 transition-all"
                 >
                   <Github className="w-5 h-5" />
                 </motion.a>
                 <motion.a
-                  href="#"
+                  href="https://www.linkedin.com/in/ahmed-mohamed-890430227/"
                   whileHover={{ scale: 1.1 }}
                   className="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-purple-500/20 transition-all"
                 >
                   <Linkedin className="w-5 h-5" />
                 </motion.a>
                 <motion.a
-                  href="#"
+                  href="mailto:ahmed.201900084@gmail.com"
                   whileHover={{ scale: 1.1 }}
                   className="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-purple-500/20 transition-all"
                 >
