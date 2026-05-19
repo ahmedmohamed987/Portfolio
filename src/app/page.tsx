@@ -89,8 +89,8 @@ const projects = [
     features: ['Health calculators', 'Patient management', 'Doctor dashboard', 'ML-based predictions'],
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
-    image: '🏥',
-    imageType: 'emoji',
+    image: 'health-calculators.png',
+    imageType: 'image',
     gradient: 'from-[#E6B98A] to-[#D4A373]'
   },
   {
@@ -100,8 +100,8 @@ const projects = [
     features: ['User authentication', 'Product search', 'Price updates', 'Shipping management'],
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
-    image: '🛒',
-    imageType: 'emoji',
+    image: 'ecommerce-website.png',
+    imageType: 'image',
     gradient: 'from-[#94A3B8] to-[#64748B]'
   },
   {
@@ -111,8 +111,8 @@ const projects = [
     features: ['Calendar sync', 'SMS/email reminders', 'Payment integration', 'Client portal'],
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
-    image: '📅',
-    imageType: 'emoji',
+    image: 'appointment-booking.png',
+    imageType: 'image',
     gradient: 'from-[#C89B6D] to-[#B8895E]'
   }
 ]
