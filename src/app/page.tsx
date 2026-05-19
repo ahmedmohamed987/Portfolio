@@ -305,24 +305,27 @@ export default function Portfolio() {
     setSubmitStatus('idle')
 
     try {
-      // Using FormSubmit.co to send emails directly
-      const formDataToSend = new FormData()
-      formDataToSend.append('name', formData.name)
-      formDataToSend.append('email', formData.email)
-      formDataToSend.append('_subject', `Portfolio Contact: ${formData.subject}`)
-      formDataToSend.append('message', formData.message)
-      
-      const response = await fetch('https://formsubmit.co/ajax/ahmed.201900084@gmail.com', {
+      // Using our own API endpoint
+      const response = await fetch('/api/contact', {
         method: 'POST',
-        body: formDataToSend,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        }),
       })
 
       const result = await response.json()
 
-      if (response.ok && result.success) {
+      if (response.ok) {
         setSubmitStatus('success')
         setFormData({ name: '', email: '', subject: '', message: '' })
       } else {
+        console.error('API Error:', result.error)
         setSubmitStatus('error')
       }
     } catch (error) {
