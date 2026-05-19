@@ -307,6 +307,14 @@ export default function Portfolio() {
     console.log('=== Submitting Form ===')
     console.log('Form Data:', formData)
 
+    // Validate all fields
+    if (!formData.name || !formData.email || !formData.subject || !formData.message) {
+      console.error('❌ Missing required fields')
+      setSubmitStatus('error')
+      setIsSubmitting(false)
+      return
+    }
+
     try {
       // Using our own API endpoint
       console.log('Sending request to /api/contact...')
@@ -317,17 +325,27 @@ export default function Portfolio() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: formData.subject.trim(),
+          message: formData.message.trim(),
         }),
       })
 
       console.log('Response status:', response.status)
+      console.log('Response ok:', response.ok)
 
-      const result = await response.json()
-      console.log('Response result:', result)
+      let result
+      try {
+        result = await response.json()
+        console.log('Response result:', result)
+      } catch (jsonError) {
+        console.error('❌ Failed to parse JSON response:', jsonError)
+        console.log('Response text:', await response.text())
+        setSubmitStatus('error')
+        setIsSubmitting(false)
+        return
+      }
 
       if (response.ok) {
         console.log('✅ Form submitted successfully')
@@ -335,10 +353,15 @@ export default function Portfolio() {
         setFormData({ name: '', email: '', subject: '', message: '' })
       } else {
         console.error('❌ API Error:', result.error)
+        console.error('❌ Full response:', result)
         setSubmitStatus('error')
       }
     } catch (error) {
       console.error('❌ Form submission error:', error)
+      if (error instanceof Error) {
+        console.error('❌ Error message:', error.message)
+        console.error('❌ Error stack:', error.stack)
+      }
       setSubmitStatus('error')
     } finally {
       setIsSubmitting(false)
@@ -1054,7 +1077,14 @@ export default function Portfolio() {
                   animate={{ opacity: 1, y: 0 }}
                   className="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-300"
                 >
-                  Oops! Something went wrong. Please try again later.
+                  <div className="font-semibold mb-1">خطأ في الإرسال</div>
+                  <div className="text-sm opacity-90">حدث خطأ أثناء إرسال رسالتك. يرجى المحاولة مرة أخرى أو التواصل مباشرة عبر الإيميل:</div>
+                  <a href="mailto:ahmed.201900084@gmail.com" className="text-sm text-red-300 underline hover:text-red-200 mt-1 inline-block">
+                    ahmed.201900084@gmail.com
+                  </a>
+                  <div className="text-xs mt-2 opacity-70">
+                    افتح Console (F12) لمزيد من التفاصيل
+                  </div>
                 </motion.div>
               )}
 
