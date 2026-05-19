@@ -1,6 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
 
+// CORS headers
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+}
+
+// Handle OPTIONS request for CORS preflight
+export async function OPTIONS(request: NextRequest) {
+  return new NextResponse(null, { headers: corsHeaders })
+}
+
 // Create email transporter
 async function createTransporter() {
   return nodemailer.createTransport({
@@ -47,7 +59,7 @@ export async function POST(request: NextRequest) {
       console.log(`Rate limit exceeded for IP: ${ip}`)
       return NextResponse.json(
         { error: 'Too many requests. Please try again later.' },
-        { status: 429 }
+        { status: 429, headers: corsHeaders }
       )
     }
 
@@ -58,7 +70,7 @@ export async function POST(request: NextRequest) {
     if (!name || !email || !subject || !message) {
       return NextResponse.json(
         { error: 'All fields are required' },
-        { status: 400 }
+        { status: 400, headers: corsHeaders }
       )
     }
 
@@ -67,7 +79,7 @@ export async function POST(request: NextRequest) {
     if (!emailRegex.test(email)) {
       return NextResponse.json(
         { error: 'Invalid email address' },
-        { status: 400 }
+        { status: 400, headers: corsHeaders }
       )
     }
 
@@ -89,7 +101,7 @@ export async function POST(request: NextRequest) {
         console.log(`Potential spam detected from IP: ${ip}`)
         return NextResponse.json(
           { error: 'Invalid content detected' },
-          { status: 400 }
+          { status: 400, headers: corsHeaders }
         )
       }
     }
@@ -99,7 +111,7 @@ export async function POST(request: NextRequest) {
       console.error('SMTP credentials not configured')
       return NextResponse.json(
         { error: 'Email service not configured properly' },
-        { status: 500 }
+        { status: 500, headers: corsHeaders }
       )
     }
 
@@ -114,7 +126,7 @@ export async function POST(request: NextRequest) {
       console.error('SMTP connection failed:', error)
       return NextResponse.json(
         { error: 'Failed to connect to email server' },
-        { status: 500 }
+        { status: 500, headers: corsHeaders }
       )
     }
 
@@ -271,7 +283,7 @@ export async function POST(request: NextRequest) {
         message: 'Email sent successfully',
         messageId: info.messageId,
       },
-      { status: 200 }
+      { status: 200, headers: corsHeaders }
     )
   } catch (error) {
     console.error('Error processing contact form:', error)
@@ -281,7 +293,7 @@ export async function POST(request: NextRequest) {
       if (error.message.includes('ETIMEDOUT') || error.message.includes('ECONNREFUSED')) {
         return NextResponse.json(
           { error: 'Failed to connect to email server. Please try again later.' },
-          { status: 500 }
+          { status: 500, headers: corsHeaders }
         )
       }
 
@@ -289,14 +301,14 @@ export async function POST(request: NextRequest) {
         console.error('SMTP Authentication failed - Check credentials')
         return NextResponse.json(
           { error: 'Email service configuration error' },
-          { status: 500 }
+          { status: 500, headers: corsHeaders }
         )
       }
     }
 
     return NextResponse.json(
       { error: 'Internal server error. Please try again later.' },
-      { status: 500 }
+      { status: 500, headers: corsHeaders }
     )
   }
 }
