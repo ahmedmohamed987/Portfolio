@@ -33,28 +33,28 @@ const skills = [
 
 const experiences = [
   {
-    year: '2020 - Present',
-    title: 'Senior Full Stack Developer',
-    company: 'Tech Company',
-    description: 'Leading full-stack development projects, mentoring junior developers, and architecting scalable systems using Laravel and modern frontend technologies.'
+    year: 'Aug 2025 – Present',
+    title: 'Full Stack PHP Instructor',
+    company: 'AMIT | Full Time',
+    description: 'Deliver comprehensive training programs in Full Stack Web Development to Pharos University students. Teach and mentor students in modern technologies: React.js, HTML5, CSS3, JavaScript, Tailwind CSS, Bootstrap, PHP, MySQL, and Laravel. Design and deliver project-based learning experiences to enable students to build real-world applications. Guide students through complete development cycles, from front-end design to back-end implementation and database integration. Provide support with code reviews, debugging, and industry best practices in software engineering. Prepare students with industry-ready skills to transition successfully into professional software development roles.'
   },
   {
-    year: '2018 - 2020',
-    title: 'Backend Developer',
-    company: 'Software Solutions',
-    description: 'Developed RESTful APIs, optimized database queries, and implemented authentication systems for enterprise applications.'
+    year: 'Dec 2025 – Present',
+    title: 'Back-End Developer',
+    company: 'Semi Code | Part Time',
+    description: 'Developed backend features for Abraj, a large-scale hotel booking platform. Built and maintained APIs using Laravel. Integrated TBO, WebBeds, and Amazon Payment Services. Optimized performance, database queries, and API workflows. Collaborated with cross-functional teams to deliver production-ready features.'
   },
   {
-    year: '2016 - 2018',
-    title: 'PHP Developer',
-    company: 'Web Agency',
-    description: 'Built dynamic web applications, integrated third-party APIs, and maintained legacy PHP systems.'
+    year: 'January 2025 – Aug 2025',
+    title: 'Junior Software Test Engineer',
+    company: 'METI - Software | Full Time',
+    description: 'Develops and executes test cases within advanced simulation environments. Designs complex real-world and simulated driving scenarios to validate autonomous vehicle behavior. Tests the integration of different software components within the AV system. Analyzes real-world driving data to create new test scenarios.'
   },
   {
-    year: '2015 - Present',
-    title: 'Technical Instructor & Mentor',
-    company: 'Freelance',
-    description: 'Teaching PHP, Laravel, and full-stack development to aspiring developers. Conducting workshops and creating educational content.'
+    year: 'Nov 2024 – January 2025',
+    title: 'Back-End Developer (Freelancer)',
+    company: 'Self-employed | Part Time',
+    description: 'Worked on two freelance web development projects using PHP and Laravel, focusing on enhancing legacy code and building scalable backend systems. Refactored a legacy clothing store system into a structured MVC-based Laravel application and converted all logic to API endpoints. Fixed critical database issues, redesigned migrations, and implemented secure user authentication with Laravel Sanctum. Developed a full e-commerce platform with clean MVC architecture, optimized queries, and an integrated admin dashboard. Built dynamic Vue.js front-end to consume the APIs and improve user experience across both projects.'
   }
 ]
 
@@ -70,6 +70,26 @@ const projects = [
     gradient: 'from-purple-500 to-pink-500'
   },
   {
+    title: 'Health Calculators',
+    description: 'Comprehensive Healthcare Management System allowing patients, doctors, and administrators to manage healthcare-related activities.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'jQuery', 'PHP', 'Laravel', 'REST APIs', 'Python (ML)', 'MySQL'],
+    features: ['Health calculators', 'Patient management', 'Doctor dashboard', 'ML-based predictions'],
+    github: 'https://github.com/ahmedmohamed987?tab=repositories',
+    demo: '#',
+    image: '🏥',
+    gradient: 'from-red-500 to-pink-500'
+  },
+  {
+    title: 'E-commerce Website',
+    description: 'Full e-commerce platform with user authentication, product search, price management, and shipping/delivery management.',
+    technologies: ['HTML5', 'CSS', 'Bootstrap', 'jQuery', 'PHP', 'Laravel', 'MySQL'],
+    features: ['User authentication', 'Product search', 'Price updates', 'Shipping management'],
+    github: 'https://github.com/ahmedmohamed987?tab=repositories',
+    demo: '#',
+    image: '🛒',
+    gradient: 'from-green-500 to-emerald-500'
+  },
+  {
     title: 'Appointment Booking System',
     description: 'Scheduling platform for service-based businesses with calendar integration and automated reminders.',
     technologies: ['Laravel', 'React', 'MySQL', 'Twilio'],
@@ -78,36 +98,6 @@ const projects = [
     demo: '#',
     image: '📅',
     gradient: 'from-cyan-500 to-blue-500'
-  },
-  {
-    title: 'E-commerce Platform',
-    description: 'Full-featured online store with product catalog, shopping cart, and payment gateway integration.',
-    technologies: ['Laravel', 'MySQL', 'Stripe', 'Redis'],
-    features: ['Product management', 'Shopping cart', 'Multiple payment gateways', 'Order tracking'],
-    github: 'https://github.com/ahmedmohamed987?tab=repositories',
-    demo: '#',
-    image: '🛒',
-    gradient: 'from-green-500 to-emerald-500'
-  },
-  {
-    title: 'Learning Management System',
-    description: 'Educational platform for creating and delivering online courses with progress tracking and certifications.',
-    technologies: ['Laravel', 'Vue.js', 'MySQL', 'AWS S3'],
-    features: ['Course creation', 'Video streaming', 'Quizzes & assignments', 'Certificates'],
-    github: 'https://github.com/ahmedmohamed987?tab=repositories',
-    demo: '#',
-    image: '📚',
-    gradient: 'from-orange-500 to-red-500'
-  },
-  {
-    title: 'REST API SaaS Backend',
-    description: 'Scalable API backend service with authentication, rate limiting, and comprehensive documentation.',
-    technologies: ['Laravel', 'MySQL', 'Redis', 'Docker'],
-    features: ['JWT authentication', 'Rate limiting', 'API documentation', 'Analytics dashboard'],
-    github: 'https://github.com/ahmedmohamed987?tab=repositories',
-    demo: '#',
-    image: '⚡',
-    gradient: 'from-violet-500 to-purple-500'
   }
 ]
 
@@ -317,21 +307,28 @@ export default function Portfolio() {
     setSubmitStatus('idle')
 
     try {
-      const response = await fetch('/api/contact', {
+      // Using FormSubmit.co to send emails directly
+      const formDataToSend = new FormData()
+      formDataToSend.append('name', formData.name)
+      formDataToSend.append('email', formData.email)
+      formDataToSend.append('_subject', `Portfolio Contact: ${formData.subject}`)
+      formDataToSend.append('message', formData.message)
+      
+      const response = await fetch('https://formsubmit.co/ajax/ahmed.201900084@gmail.com', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        body: formDataToSend,
       })
 
-      if (response.ok) {
+      const result = await response.json()
+
+      if (response.ok && result.success) {
         setSubmitStatus('success')
         setFormData({ name: '', email: '', subject: '', message: '' })
       } else {
         setSubmitStatus('error')
       }
     } catch (error) {
+      console.error('Form submission error:', error)
       setSubmitStatus('error')
     } finally {
       setIsSubmitting(false)
@@ -499,7 +496,7 @@ export default function Portfolio() {
                   className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white border-0 rounded-full px-8 shadow-lg shadow-amber-500/25 transition-all hover:scale-105"
                   asChild
                 >
-                  <a href="#">
+                  <a href="/Ahmed-Mohamed-Resume.pdf" download="Ahmed-Mohamed-Resume.pdf">
                     <Download className="w-4 h-4 mr-2" />
                     Download CV
                   </a>
@@ -599,7 +596,7 @@ export default function Portfolio() {
                 className="space-y-6"
               >
                 <p className="text-gray-300 text-lg leading-relaxed">
-                  With over 8 years of experience in full-stack development, I specialize in building scalable,
+                  With over 2 years of experience in full-stack development, I specialize in building scalable,
                   high-performance web applications using PHP and Laravel. My expertise spans from backend
                   architecture to modern frontend technologies.
                 </p>
@@ -623,7 +620,7 @@ export default function Portfolio() {
                 className="grid grid-cols-2 gap-4"
               >
                 {[
-                  { icon: <Briefcase className="w-6 h-6" />, label: '8+ Years', sublabel: 'Experience', gradient: 'from-purple-500 to-pink-500' },
+                  { icon: <Briefcase className="w-6 h-6" />, label: '2+ Years', sublabel: 'Experience', gradient: 'from-purple-500 to-pink-500' },
                   { icon: <Users className="w-6 h-6" />, label: '500+', sublabel: 'Students', gradient: 'from-cyan-500 to-blue-500' },
                   { icon: <Award className="w-6 h-6" />, label: '50+', sublabel: 'Projects', gradient: 'from-green-500 to-emerald-500' },
                   { icon: <Star className="w-6 h-6" />, label: 'Expert', sublabel: 'Developer', gradient: 'from-orange-500 to-red-500' }
