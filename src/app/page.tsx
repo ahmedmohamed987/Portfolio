@@ -67,7 +67,7 @@ const projects = [
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
     image: '🏨',
-    gradient: 'from-purple-500 to-pink-500'
+    gradient: 'from-[#D4A373] to-[#C89B6D]'
   },
   {
     title: 'Health Calculators',
@@ -77,7 +77,7 @@ const projects = [
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
     image: '🏥',
-    gradient: 'from-red-500 to-pink-500'
+    gradient: 'from-[#E6B98A] to-[#D4A373]'
   },
   {
     title: 'E-commerce Website',
@@ -87,7 +87,7 @@ const projects = [
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
     image: '🛒',
-    gradient: 'from-green-500 to-emerald-500'
+    gradient: 'from-[#94A3B8] to-[#64748B]'
   },
   {
     title: 'Appointment Booking System',
@@ -97,7 +97,7 @@ const projects = [
     github: 'https://github.com/ahmedmohamed987?tab=repositories',
     demo: '#',
     image: '📅',
-    gradient: 'from-cyan-500 to-blue-500'
+    gradient: 'from-[#C89B6D] to-[#B8895E]'
   }
 ]
 
@@ -106,37 +106,37 @@ const services = [
     icon: <Code className="w-8 h-8" />,
     title: 'Full Stack Web Development',
     description: 'Building complete web applications from frontend to backend using modern technologies and best practices.',
-    gradient: 'from-purple-500 to-pink-500'
+    gradient: 'from-[#D4A373] to-[#C89B6D]'
   },
   {
     icon: <Server className="w-8 h-8" />,
     title: 'Laravel Backend Development',
     description: 'Creating robust, scalable backend systems with Laravel framework following clean architecture principles.',
-    gradient: 'from-blue-500 to-cyan-500'
+    gradient: 'from-[#E6B98A] to-[#D4A373]'
   },
   {
     icon: <Layout className="w-8 h-8" />,
     title: 'API Development',
     description: 'Designing and building RESTful APIs with proper authentication, documentation, and security measures.',
-    gradient: 'from-green-500 to-teal-500'
+    gradient: 'from-[#94A3B8] to-[#64748B]'
   },
   {
     icon: <Database className="w-8 h-8" />,
     title: 'System Architecture',
     description: 'Architecting scalable, maintainable systems that can handle growth and complexity efficiently.',
-    gradient: 'from-orange-500 to-red-500'
+    gradient: 'from-[#C89B6D] to-[#B8895E]'
   },
   {
     icon: <Zap className="w-8 h-8" />,
     title: 'Database Optimization',
     description: 'Optimizing database performance, designing efficient schemas, and implementing caching strategies.',
-    gradient: 'from-yellow-500 to-orange-500'
+    gradient: 'from-[#D4A373] to-[#C89B6D]'
   },
   {
     icon: <GraduationCap className="w-8 h-8" />,
     title: 'Technical Mentoring',
     description: 'Providing one-on-one mentoring, code reviews, and guidance for developers at all skill levels.',
-    gradient: 'from-indigo-500 to-purple-500'
+    gradient: 'from-[#E6B98A] to-[#D4A373]'
   }
 ]
 
@@ -152,13 +152,13 @@ const githubStats = {
 // Premium UI Components
 
 function FloatingParticles() {
-  const particles = Array.from({ length: 20 }, (_, i) => ({
+  const particles = Array.from({ length: 15 }, (_, i) => ({
     id: i,
-    size: Math.random() * 4 + 2,
+    size: Math.random() * 3 + 1.5,
     x: Math.random() * 100,
     y: Math.random() * 100,
     delay: Math.random() * 5,
-    duration: Math.random() * 10 + 10
+    duration: Math.random() * 15 + 15
   }))
 
   return (
@@ -166,7 +166,7 @@ function FloatingParticles() {
       {particles.map((particle) => (
         <motion.div
           key={particle.id}
-          className="absolute rounded-full bg-purple-500/20"
+          className="absolute rounded-full bg-[#D4A373]/10"
           style={{
             width: particle.size,
             height: particle.size,
@@ -174,9 +174,9 @@ function FloatingParticles() {
             top: `${particle.y}%`
           }}
           animate={{
-            y: [0, -100, 0],
-            opacity: [0.2, 0.5, 0.2],
-            scale: [1, 1.5, 1]
+            y: [0, -80, 0],
+            opacity: [0.15, 0.3, 0.15],
+            scale: [1, 1.3, 1]
           }}
           transition={{
             duration: particle.duration,
@@ -204,13 +204,11 @@ function MouseGlow() {
     return () => window.removeEventListener('mousemove', handleMouseMove)
   }, [mouseX, mouseY])
 
-  const maskImage = useMotionTemplate`radial-gradient(400px circle at ${mouseX}px ${mouseY}px, transparent, black)`
-
   return (
     <div
       className="pointer-events-none fixed inset-0 z-50"
       style={{
-        background: `radial-gradient(600px circle at ${mouseX}px ${mouseY}px, rgba(139, 92, 246, 0.15), transparent 40%)`
+        background: `radial-gradient(800px circle at ${mouseX}px ${mouseY}px, rgba(212, 163, 115, 0.08), transparent 50%)`
       }}
     />
   )
@@ -219,7 +217,7 @@ function MouseGlow() {
 function GlassCard({ children, className = '', ...props }: any) {
   return (
     <Card
-      className={`backdrop-blur-xl bg-white/5 border border-white/10 rounded-3xl hover:border-purple-500/30 hover:bg-white/10 transition-all duration-300 ${className}`}
+      className={`backdrop-blur-xl bg-[#111827]/65 border border-white/8 rounded-2xl hover:border-[#D4A373]/20 hover:bg-[#111827]/75 transition-all duration-500 ${className}`}
       {...props}
     >
       {children}
@@ -336,27 +334,27 @@ export default function Portfolio() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0F172A] text-[#F8FAFC] overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-300">
+    <div className="min-h-screen bg-[#0B1120] text-[#F8FAFC] overflow-x-hidden selection:bg-[#D4A373]/30 selection:text-[#D4A373]">
       <MouseGlow />
       <FloatingParticles />
 
       {/* Animated Background Gradients */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-indigo-500/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-indigo-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-500/5 rounded-full blur-3xl animate-pulse delay-2000" />
+        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#D4A373]/5 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-[#C89B6D]/5 rounded-full blur-3xl animate-pulse delay-1000" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#E6B98A]/3 rounded-full blur-3xl animate-pulse delay-2000" />
       </div>
 
       {/* Navigation */}
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className="fixed top-0 left-0 right-0 z-40 backdrop-blur-xl bg-[#0F172A]/80 border-b border-[#64748B]/15"
+        className="fixed top-0 left-0 right-0 z-40 backdrop-blur-xl bg-[#0B1120]/80 border-b border-white/8"
       >
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           <motion.a
             href="#"
-            className="text-2xl font-bold bg-gradient-to-r from-[#6366F1] to-[#4F46E5] bg-clip-text text-transparent"
+            className="text-2xl font-bold bg-gradient-to-r from-[#D4A373] to-[#C89B6D] bg-clip-text text-transparent"
             whileHover={{ scale: 1.05 }}
           >
             Dev<span className="text-[#CBD5E1]">Portfolio</span>
@@ -372,7 +370,7 @@ export default function Portfolio() {
                 whileHover={{ scale: 1.05 }}
               >
                 {item}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-[#6366F1] to-[#4F46E5] group-hover:w-full transition-all duration-300" />
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-[#D4A373] to-[#C89B6D] group-hover:w-full transition-all duration-300" />
               </motion.a>
             ))}
           </div>
@@ -392,7 +390,7 @@ export default function Portfolio() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden backdrop-blur-xl bg-[#0F172A]/95 border-t border-[#64748B]/15"
+            className="md:hidden backdrop-blur-xl bg-[#0B1120]/95 border-t border-white/8"
           >
             <div className="flex flex-col gap-4 p-6">
               {['About', 'Skills', 'Experience', 'Projects', 'Services', 'Contact'].map((item) => (
@@ -425,9 +423,9 @@ export default function Portfolio() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6366F1]/10 border border-[#6366F1]/20"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D4A373]/10 border border-[#D4A373]/20"
               >
-                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#D4A373] animate-pulse" />
                 <span className="text-sm text-[#CBD5E1]">Available for Hire</span>
               </motion.div>
 
@@ -441,7 +439,7 @@ export default function Portfolio() {
                   Senior Full Stack
                 </span>
                 <br />
-                <span className="bg-gradient-to-r from-[#6366F1] to-[#4F46E5] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#D4A373] via-[#C89B6D] to-[#E6B98A] bg-clip-text text-transparent">
                   Developer
                 </span>
               </motion.h1>
@@ -473,7 +471,7 @@ export default function Portfolio() {
               >
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-[#6366F1] to-[#4F46E5] hover:from-[#4F46E5] hover:to-[#4338CA] text-white border-0 rounded-full px-8 shadow-lg shadow-indigo-500/25 transition-all hover:scale-105"
+                  className="bg-gradient-to-r from-[#D4A373] to-[#C89B6D] hover:from-[#C89B6D] hover:to-[#B8895E] text-white border-0 rounded-full px-8 shadow-lg shadow-[#D4A373]/25 transition-all hover:scale-105"
                   asChild
                 >
                   <a href="#projects">
@@ -483,7 +481,7 @@ export default function Portfolio() {
                 </Button>
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white border-0 rounded-full px-8 shadow-lg shadow-emerald-500/25 transition-all hover:scale-105"
+                  className="bg-transparent border border-white/20 text-[#F8FAFC] hover:bg-white/5 hover:border-[#D4A373]/40 rounded-full px-8 transition-all hover:scale-105"
                   asChild
                 >
                   <a href="#contact">
@@ -493,7 +491,7 @@ export default function Portfolio() {
                 </Button>
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white border-0 rounded-full px-8 shadow-lg shadow-amber-500/25 transition-all hover:scale-105"
+                  className="bg-transparent border border-white/20 text-[#F8FAFC] hover:bg-[#D4A373]/10 hover:border-[#D4A373]/40 rounded-full px-8 transition-all hover:scale-105"
                   asChild
                 >
                   <a href="/Ahmed-Mohamed-Resume.pdf" download="Ahmed-Mohamed-Resume.pdf">
@@ -513,7 +511,7 @@ export default function Portfolio() {
                 {['PHP', 'Laravel', 'MySQL', 'React', 'Vue.js', 'Docker'].map((tech) => (
                   <span
                     key={tech}
-                    className="px-4 py-2 text-sm rounded-full bg-[#1E293B]/50 border border-[#64748B]/15 text-[#94A3B8] hover:bg-[#6366F1]/20 hover:border-[#6366F1]/30 transition-all cursor-default"
+                    className="px-4 py-2 text-sm rounded-full bg-[#111827]/50 border border-white/8 text-[#94A3B8] hover:bg-[#D4A373]/15 hover:border-[#D4A373]/30 transition-all cursor-default"
                   >
                     {tech}
                   </span>
@@ -529,17 +527,17 @@ export default function Portfolio() {
               className="relative flex justify-center items-center"
             >
               {/* Animated Glow Behind */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#6366F1] to-[#4F46E5] rounded-full blur-3xl opacity-30 animate-pulse" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#D4A373]/20 to-[#C89B6D]/20 rounded-full blur-3xl opacity-30 animate-pulse" />
               
               {/* Profile Image Container */}
               <div className="relative w-80 h-80 md:w-96 md:h-96">
                 <motion.div
                   animate={{ rotate: 360 }}
                   transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                  className="absolute inset-0 rounded-full border-2 border-dashed border-[#6366F1]/30"
+                  className="absolute inset-0 rounded-full border-2 border-dashed border-[#D4A373]/20"
                 />
-                <div className="absolute inset-4 rounded-full border-2 border-dashed border-[#94A3B8]/30" />
-                <div className="absolute inset-0 rounded-full overflow-hidden border-4 border-[#64748B]/15 bg-[#1E293B]/30 backdrop-blur-sm">
+                <div className="absolute inset-4 rounded-full border-2 border-dashed border-[#C89B6D]/20" />
+                <div className="absolute inset-0 rounded-full overflow-hidden border-4 border-white/8 bg-[#111827]/30 backdrop-blur-sm">
                   <img
                     src="/profile.jpg"
                     alt="Profile"
@@ -551,7 +549,7 @@ export default function Portfolio() {
                 <motion.div
                   animate={{ y: [0, -20, 0] }}
                   transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute -top-4 -right-4 p-4 rounded-2xl bg-gradient-to-br from-[#6366F1] to-[#4F46E5] shadow-2xl"
+                  className="absolute -top-4 -right-4 p-4 rounded-2xl bg-gradient-to-br from-[#D4A373] to-[#C89B6D] shadow-2xl"
                 >
                   <Sparkles className="w-6 h-6 text-white" />
                 </motion.div>
@@ -569,7 +567,7 @@ export default function Portfolio() {
       </SectionWrapper>
 
       {/* About Section */}
-      <SectionWrapper id="about" className="bg-gradient-to-b from-transparent to-[#1E293B]/30">
+      <SectionWrapper id="about" className="bg-gradient-to-b from-transparent to-[#0F172A]/50">
         <div className="max-w-6xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -577,13 +575,13 @@ export default function Portfolio() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <Badge className="mb-4 bg-[#6366F1]/10 text-[#CBD5E1] border-[#6366F1]/20">
+            <Badge className="mb-4 bg-[#D4A373]/10 text-[#CBD5E1] border-[#D4A373]/20">
               About Me
             </Badge>
             <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#F8FAFC] via-[#CBD5E1] to-[#94A3B8] bg-clip-text text-transparent">
               Passionate Developer & Educator
             </h2>
-            <div className="w-32 h-1 bg-gradient-to-r from-[#6366F1] to-[#4F46E5] mx-auto rounded-full" />
+            <div className="w-32 h-1 bg-gradient-to-r from-[#D4A373] to-[#C89B6D] mx-auto rounded-full" />
           </motion.div>
 
           <GlassCard className="p-8 md:p-12">
@@ -620,10 +618,10 @@ export default function Portfolio() {
                 className="grid grid-cols-2 gap-4"
               >
                 {[
-                  { icon: <Briefcase className="w-6 h-6" />, label: '2+ Years', sublabel: 'Experience', gradient: 'from-[#6366F1] to-[#4F46E5]' },
+                  { icon: <Briefcase className="w-6 h-6" />, label: '2+ Years', sublabel: 'Experience', gradient: 'from-[#D4A373] to-[#C89B6D]' },
                   { icon: <Users className="w-6 h-6" />, label: '500+', sublabel: 'Students', gradient: 'from-[#94A3B8] to-[#64748B]' },
-                  { icon: <Award className="w-6 h-6" />, label: '50+', sublabel: 'Projects', gradient: 'from-[#10B981] to-[#059669]' },
-                  { icon: <Star className="w-6 h-6" />, label: 'Expert', sublabel: 'Developer', gradient: 'from-[#F59E0B] to-[#D97706]' }
+                  { icon: <Award className="w-6 h-6" />, label: '50+', sublabel: 'Projects', gradient: 'from-[#E6B98A] to-[#D4A373]' },
+                  { icon: <Star className="w-6 h-6" />, label: 'Expert', sublabel: 'Developer', gradient: 'from-[#C89B6D] to-[#B8895E]' }
                 ].map((item, index) => (
                   <motion.div
                     key={index}
@@ -632,7 +630,7 @@ export default function Portfolio() {
                     viewport={{ once: true }}
                     transition={{ delay: 0.4 + index * 0.1 }}
                     whileHover={{ scale: 1.05, y: -5 }}
-                    className="p-6 rounded-2xl bg-[#1E293B]/50 border border-[#64748B]/15 hover:border-[#6366F1]/30 transition-all cursor-default group"
+                    className="p-6 rounded-2xl bg-[#111827]/50 border border-white/8 hover:border-[#D4A373]/30 transition-all cursor-default group"
                   >
                     <div className={`w-12 h-12 mb-4 rounded-xl bg-gradient-to-br ${item.gradient} flex items-center justify-center text-white shadow-lg`}>
                       {item.icon}
@@ -656,13 +654,13 @@ export default function Portfolio() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <Badge className="mb-4 bg-[#6366F1]/10 text-[#CBD5E1] border-[#6366F1]/20">
+            <Badge className="mb-4 bg-[#D4A373]/10 text-[#CBD5E1] border-[#D4A373]/20">
               Skills & Expertise
             </Badge>
             <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#F8FAFC] via-[#CBD5E1] to-[#94A3B8] bg-clip-text text-transparent">
               Technical Skills
             </h2>
-            <div className="w-32 h-1 bg-gradient-to-r from-[#6366F1] to-[#4F46E5] mx-auto rounded-full" />
+            <div className="w-32 h-1 bg-gradient-to-r from-[#D4A373] to-[#C89B6D] mx-auto rounded-full" />
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -678,7 +676,7 @@ export default function Portfolio() {
                 <GlassCard className="p-6 group">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#6366F1]/20 to-[#4F46E5]/20 flex items-center justify-center text-[#6366F1] group-hover:from-[#6366F1]/30 group-hover:to-[#4F46E5]/30 transition-all">
+                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#D4A373]/20 to-[#C89B6D]/20 flex items-center justify-center text-[#D4A373] group-hover:from-[#D4A373]/30 group-hover:to-[#C89B6D]/30 transition-all">
                         {skill.icon}
                       </div>
                       <div>
@@ -686,17 +684,17 @@ export default function Portfolio() {
                         <div className="text-xs text-[#94A3B8]">{skill.category}</div>
                       </div>
                     </div>
-                    <span className="text-2xl font-bold bg-gradient-to-r from-[#6366F1] to-[#4F46E5] bg-clip-text text-transparent">
+                    <span className="text-2xl font-bold bg-gradient-to-r from-[#D4A373] to-[#C89B6D] bg-clip-text text-transparent">
                       {skill.level}%
                     </span>
                   </div>
-                  <div className="h-2 bg-[#1E293B]/50 rounded-full overflow-hidden">
+                  <div className="h-2 bg-[#111827]/50 rounded-full overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
                       whileInView={{ width: `${skill.level}%` }}
                       viewport={{ once: true }}
                       transition={{ duration: 1, delay: index * 0.1 }}
-                      className="h-full bg-gradient-to-r from-[#6366F1] to-[#4F46E5] rounded-full"
+                      className="h-full bg-gradient-to-r from-[#D4A373] to-[#C89B6D] rounded-full"
                     />
                   </div>
                 </GlassCard>
@@ -707,7 +705,7 @@ export default function Portfolio() {
       </SectionWrapper>
 
       {/* Experience Section */}
-      <SectionWrapper id="experience" className="bg-gradient-to-b from-transparent to-[#1E293B]/30">
+      <SectionWrapper id="experience" className="bg-gradient-to-b from-transparent to-[#0F172A]/50">
         <div className="max-w-4xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -715,18 +713,18 @@ export default function Portfolio() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <Badge className="mb-4 bg-[#6366F1]/10 text-[#CBD5E1] border-[#6366F1]/20">
+            <Badge className="mb-4 bg-[#D4A373]/10 text-[#CBD5E1] border-[#D4A373]/20">
               Experience
             </Badge>
             <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#F8FAFC] via-[#CBD5E1] to-[#94A3B8] bg-clip-text text-transparent">
               Professional Journey
             </h2>
-            <div className="w-32 h-1 bg-gradient-to-r from-[#6366F1] to-[#4F46E5] mx-auto rounded-full" />
+            <div className="w-32 h-1 bg-gradient-to-r from-[#D4A373] to-[#C89B6D] mx-auto rounded-full" />
           </motion.div>
 
           <div className="relative">
             {/* Timeline Line */}
-            <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#6366F1] to-[#4F46E5]" />
+            <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#D4A373] to-[#C89B6D]" />
 
             {experiences.map((exp, index) => (
               <motion.div
@@ -738,14 +736,14 @@ export default function Portfolio() {
                 className={`relative mb-12 md:mb-16 ${index % 2 === 0 ? 'md:pr-1/2' : 'md:pl-1/2 md:ml-auto'}`}
               >
                 {/* Timeline Node */}
-                <div className="absolute left-0 md:left-1/2 top-0 w-4 h-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#6366F1] to-[#4F46E5] shadow-lg shadow-indigo-500/50 z-10" />
+                <div className="absolute left-0 md:left-1/2 top-0 w-4 h-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#D4A373] to-[#C89B6D] shadow-lg shadow-[#D4A373]/50 z-10" />
                 
                 <GlassCard className={`p-8 ml-8 md:ml-0 ${index % 2 === 0 ? 'md:mr-12' : 'md:ml-12'} group hover:scale-105 transition-all duration-300`}>
-                  <Badge className={`mb-4 bg-gradient-to-r ${index % 2 === 0 ? 'from-[#6366F1]/20 to-[#4F46E5]/20' : 'from-[#94A3B8]/20 to-[#64748B]/20'} text-[#CBD5E1] border-[#6366F1]/30`}>
+                  <Badge className={`mb-4 bg-gradient-to-r ${index % 2 === 0 ? 'from-[#D4A373]/20 to-[#C89B6D]/20' : 'from-[#94A3B8]/20 to-[#64748B]/20'} text-[#CBD5E1] border-[#D4A373]/30`}>
                     {exp.year}
                   </Badge>
                   <h3 className="text-2xl font-bold text-[#F8FAFC] mb-2">{exp.title}</h3>
-                  <p className="text-[#6366F1] mb-4">{exp.company}</p>
+                  <p className="text-[#D4A373] mb-4">{exp.company}</p>
                   <p className="text-[#CBD5E1] leading-relaxed">{exp.description}</p>
                 </GlassCard>
               </motion.div>
@@ -763,13 +761,13 @@ export default function Portfolio() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <Badge className="mb-4 bg-[#6366F1]/10 text-[#CBD5E1] border-[#6366F1]/20">
+            <Badge className="mb-4 bg-[#D4A373]/10 text-[#CBD5E1] border-[#D4A373]/20">
               Projects
             </Badge>
             <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#F8FAFC] via-[#CBD5E1] to-[#94A3B8] bg-clip-text text-transparent">
               Featured Work
             </h2>
-            <div className="w-32 h-1 bg-gradient-to-r from-[#6366F1] to-[#4F46E5] mx-auto rounded-full" />
+            <div className="w-32 h-1 bg-gradient-to-r from-[#D4A373] to-[#C89B6D] mx-auto rounded-full" />
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -860,21 +858,21 @@ export default function Portfolio() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <Badge className="mb-4 bg-[#6366F1]/10 text-[#CBD5E1] border-[#6366F1]/20">
+            <Badge className="mb-4 bg-[#D4A373]/10 text-[#CBD5E1] border-[#D4A373]/20">
               GitHub Stats
             </Badge>
             <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#F8FAFC] via-[#CBD5E1] to-[#94A3B8] bg-clip-text text-transparent">
               Open Source
             </h2>
-            <div className="w-32 h-1 bg-gradient-to-r from-[#6366F1] to-[#4F46E5] mx-auto rounded-full" />
+            <div className="w-32 h-1 bg-gradient-to-r from-[#D4A373] to-[#C89B6D] mx-auto rounded-full" />
           </motion.div>
 
           <div className="grid md:grid-cols-4 gap-6 mb-8">
             {[
-              { icon: <Github className="w-6 h-6" />, label: 'Repositories', value: githubStats.repos, gradient: 'from-[#6366F1] to-[#4F46E5]' },
-              { icon: <Star className="w-6 h-6" />, label: 'Stars', value: githubStats.stars, gradient: 'from-[#F59E0B] to-[#D97706]' },
+              { icon: <Github className="w-6 h-6" />, label: 'Repositories', value: githubStats.repos, gradient: 'from-[#D4A373] to-[#C89B6D]' },
+              { icon: <Star className="w-6 h-6" />, label: 'Stars', value: githubStats.stars, gradient: 'from-[#E6B98A] to-[#D4A373]' },
               { icon: <GitFork className="w-6 h-6" />, label: 'Forks', value: githubStats.forks, gradient: 'from-[#94A3B8] to-[#64748B]' },
-              { icon: <Eye className="w-6 h-6" />, label: 'Contributions', value: githubStats.contributions, gradient: 'from-[#10B981] to-[#059669]' }
+              { icon: <Eye className="w-6 h-6" />, label: 'Contributions', value: githubStats.contributions, gradient: 'from-[#C89B6D] to-[#B8895E]' }
             ].map((stat, index) => (
               <motion.div
                 key={index}
@@ -883,15 +881,15 @@ export default function Portfolio() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ scale: 1.05, y: -5 }}
-                className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition-all cursor-default group"
+                className="p-6 rounded-2xl bg-[#111827]/50 border border-white/8 hover:border-[#D4A373]/30 transition-all cursor-default group"
               >
                 <div className={`w-12 h-12 mb-4 mx-auto rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform`}>
                   {stat.icon}
                 </div>
-                <div className="text-3xl font-bold text-white mb-1 text-center">
+                <div className="text-3xl font-bold text-[#F8FAFC] mb-1 text-center">
                   <AnimatedCounter value={stat.value} />
                 </div>
-                <div className="text-sm text-gray-400 text-center">{stat.label}</div>
+                <div className="text-sm text-[#94A3B8] text-center">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -907,7 +905,7 @@ export default function Portfolio() {
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
                   whileHover={{ scale: 1.1 }}
-                  className="px-6 py-3 rounded-full bg-gradient-to-r from-purple-500/20 to-cyan-500/20 border border-purple-500/30 text-purple-300 cursor-default"
+                  className="px-6 py-3 rounded-full bg-gradient-to-r from-[#D4A373]/20 to-[#C89B6D]/20 border border-[#D4A373]/30 text-[#CBD5E1] cursor-default"
                 >
                   {lang}
                 </motion.span>
@@ -926,13 +924,13 @@ export default function Portfolio() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <Badge className="mb-4 bg-[#6366F1]/10 text-[#CBD5E1] border-[#6366F1]/20">
+            <Badge className="mb-4 bg-[#D4A373]/10 text-[#CBD5E1] border-[#D4A373]/20">
               Services
             </Badge>
             <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#F8FAFC] via-[#CBD5E1] to-[#94A3B8] bg-clip-text text-transparent">
               What I Offer
             </h2>
-            <div className="w-32 h-1 bg-gradient-to-r from-[#6366F1] to-[#4F46E5] mx-auto rounded-full" />
+            <div className="w-32 h-1 bg-gradient-to-r from-[#D4A373] to-[#C89B6D] mx-auto rounded-full" />
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -962,7 +960,7 @@ export default function Portfolio() {
       </SectionWrapper>
 
       {/* Contact Section */}
-      <SectionWrapper id="contact" className="bg-gradient-to-b from-transparent to-purple-500/5">
+      <SectionWrapper id="contact" className="bg-gradient-to-b from-transparent to-[#0F172A]/50">
         <div className="max-w-4xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -970,59 +968,59 @@ export default function Portfolio() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <Badge className="mb-4 bg-purple-500/10 text-purple-300 border-purple-500/20">
+            <Badge className="mb-4 bg-[#D4A373]/10 text-[#CBD5E1] border-[#D4A373]/20">
               Contact
             </Badge>
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
-              Let's Work Together
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#F8FAFC] via-[#CBD5E1] to-[#94A3B8] bg-clip-text text-transparent">
+              Let's Work <span className="text-[#D4A373] font-extrabold">Together</span>
             </h2>
-            <div className="w-32 h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 mx-auto rounded-full mb-6" />
-            <p className="text-gray-400 text-lg">Have a project in mind? Let's discuss how we can work together.</p>
+            <div className="w-32 h-1 bg-gradient-to-r from-[#D4A373] to-[#C89B6D] mx-auto rounded-full mb-6" />
+            <p className="text-[#F8FAFC] text-lg font-medium">Have a project in mind? Let's discuss how we can work <span className="text-[#D4A373] font-semibold">together</span>.</p>
           </motion.div>
 
           <GlassCard className="p-8 md:p-12 mb-8">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                  <label className="block text-sm font-medium text-[#CBD5E1] mb-2">Name</label>
                   <Input
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Your name"
-                    className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-purple-500/50 rounded-xl"
+                    className="bg-[#111827]/50 border-white/8 text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#D4A373]/50 rounded-xl"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                  <label className="block text-sm font-medium text-[#CBD5E1] mb-2">Email</label>
                   <Input
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="your.email@example.com"
-                    className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-purple-500/50 rounded-xl"
+                    className="bg-[#111827]/50 border-white/8 text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#D4A373]/50 rounded-xl"
                     required
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Subject</label>
+                <label className="block text-sm font-medium text-[#CBD5E1] mb-2">Subject</label>
                 <Input
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   placeholder="Project inquiry"
-                  className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-purple-500/50 rounded-xl"
+                  className="bg-[#111827]/50 border-white/8 text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#D4A373]/50 rounded-xl"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                <label className="block text-sm font-medium text-[#CBD5E1] mb-2">Message</label>
                 <Textarea
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Tell me about your project..."
                   rows={6}
-                  className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-purple-500/50 rounded-xl"
+                  className="bg-[#111827]/50 border-white/8 text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#D4A373]/50 rounded-xl"
                   required
                 />
               </div>
@@ -1051,7 +1049,7 @@ export default function Portfolio() {
                 type="submit"
                 size="lg"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-to-r from-[#6366F1] to-[#4F46E5] hover:from-[#4F46E5] hover:to-[#4338CA] hover:opacity-90 text-white border-0 rounded-xl py-6 text-lg shadow-lg shadow-indigo-500/25 disabled:opacity-50 transition-all hover:scale-[1.02]"
+                className="w-full bg-gradient-to-r from-[#D4A373] to-[#C89B6D] hover:from-[#C89B6D] hover:to-[#B8895E] hover:opacity-90 text-white border-0 rounded-xl py-6 text-lg shadow-lg shadow-[#D4A373]/25 disabled:opacity-50 transition-all hover:scale-[1.02]"
               >
                 {isSubmitting ? 'Sending...' : 'Send Message'}
                 <ArrowUpRight className="w-5 h-5 ml-2" />
@@ -1074,7 +1072,7 @@ export default function Portfolio() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ scale: 1.05, y: -5 }}
-                className="flex items-center gap-3 px-8 py-4 rounded-2xl bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-purple-500/30 hover:bg-purple-500/10 transition-all"
+                className="flex items-center gap-3 px-8 py-4 rounded-2xl bg-[#111827]/50 border border-white/8 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#D4A373]/30 hover:bg-[#D4A373]/10 transition-all"
               >
                 {social.icon}
                 {social.label}
@@ -1085,52 +1083,52 @@ export default function Portfolio() {
       </SectionWrapper>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-white/5 bg-[#050816]">
+      <footer className="relative z-10 border-t border-white/8 bg-[#0B1120] mt-auto">
         <div className="max-w-6xl mx-auto px-6 py-12">
           <div className="grid md:grid-cols-3 gap-8 mb-8">
             <div>
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent mb-4">
-                Dev<span className="text-white">Portfolio</span>
+              <h3 className="text-2xl font-bold bg-gradient-to-r from-[#D4A373] to-[#C89B6D] bg-clip-text text-transparent mb-4">
+                Dev<span className="text-[#CBD5E1]">Portfolio</span>
               </h3>
-              <p className="text-gray-400">Building exceptional web experiences with modern technologies.</p>
+              <p className="text-[#94A3B8]">Building exceptional web experiences with modern technologies.</p>
             </div>
             <div>
-              <h4 className="font-semibold text-white mb-4">Quick Links</h4>
+              <h4 className="font-semibold text-[#F8FAFC] mb-4">Quick Links</h4>
               <div className="flex flex-col gap-2">
-                <a href="#about" className="text-gray-400 hover:text-white transition-colors">About</a>
-                <a href="#projects" className="text-gray-400 hover:text-white transition-colors">Projects</a>
-                <a href="#services" className="text-gray-400 hover:text-white transition-colors">Services</a>
-                <a href="#contact" className="text-gray-400 hover:text-white transition-colors">Contact</a>
+                <a href="#about" className="text-[#94A3B8] hover:text-[#F8FAFC] transition-colors">About</a>
+                <a href="#projects" className="text-[#94A3B8] hover:text-[#F8FAFC] transition-colors">Projects</a>
+                <a href="#services" className="text-[#94A3B8] hover:text-[#F8FAFC] transition-colors">Services</a>
+                <a href="#contact" className="text-[#94A3B8] hover:text-[#F8FAFC] transition-colors">Contact</a>
               </div>
             </div>
             <div>
-              <h4 className="font-semibold text-white mb-4">Connect</h4>
+              <h4 className="font-semibold text-[#F8FAFC] mb-4">Connect</h4>
               <div className="flex gap-4">
                 <motion.a
                   href="https://github.com/ahmedmohamed987?tab=repositories"
                   whileHover={{ scale: 1.1, rotate: 5 }}
-                  className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-purple-500/30 hover:bg-purple-500/10 transition-all"
+                  className="w-12 h-12 rounded-xl bg-[#111827]/50 border border-white/8 flex items-center justify-center text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#D4A373]/30 hover:bg-[#D4A373]/10 transition-all"
                 >
                   <Github className="w-5 h-5" />
                 </motion.a>
                 <motion.a
                   href="https://www.linkedin.com/in/ahmed-mohamed-890430227/"
                   whileHover={{ scale: 1.1, rotate: 5 }}
-                  className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-purple-500/30 hover:bg-purple-500/10 transition-all"
+                  className="w-12 h-12 rounded-xl bg-[#111827]/50 border border-white/8 flex items-center justify-center text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#D4A373]/30 hover:bg-[#D4A373]/10 transition-all"
                 >
                   <Linkedin className="w-5 h-5" />
                 </motion.a>
                 <motion.a
                   href="mailto:ahmed.201900084@gmail.com"
                   whileHover={{ scale: 1.1, rotate: 5 }}
-                  className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-purple-500/30 hover:bg-purple-500/10 transition-all"
+                  className="w-12 h-12 rounded-xl bg-[#111827]/50 border border-white/8 flex items-center justify-center text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#D4A373]/30 hover:bg-[#D4A373]/10 transition-all"
                 >
                   <Mail className="w-5 h-5" />
                 </motion.a>
               </div>
             </div>
           </div>
-          <div className="border-t border-white/5 pt-8 text-center text-gray-400">
+          <div className="border-t border-white/8 pt-8 text-center text-[#94A3B8]">
             <p>&copy; 2024 DevPortfolio. All rights reserved. Built with Next.js, Tailwind CSS, and Framer Motion.</p>
           </div>
         </div>
