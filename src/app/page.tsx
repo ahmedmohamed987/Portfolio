@@ -1198,7 +1198,11 @@ export default function Portfolio() {
             </div>
           </div>
           <div className="border-t border-white/8 pt-8 text-center text-[#94A3B8]">
-            <p>&copy; 2024 DevPortfolio. All rights reserved. Built with Next.js, Tailwind CSS, and Framer Motion.</p>
+        
+          <p>
+            &copy; 2026 Ahmed. Full-Stack Developer focused on building modern, scalable, and user-centered digital experiences.
+          </p>
+
           </div>
         </div>
       </footer>
