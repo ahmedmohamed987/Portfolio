@@ -9,7 +9,7 @@ const corsHeaders = {
 }
 
 // Handle OPTIONS request for CORS preflight
-export async function OPTIONS(request: NextRequest) {
+export async function OPTIONS(request) {
   return new NextResponse(null, { headers: corsHeaders })
 }
 
@@ -27,9 +27,9 @@ async function createTransporter() {
 }
 
 // Rate limiting in-memory store
-const rateLimit = new Map<string, { count: number; resetTime: number }>()
+const rateLimit = new Map()
 
-function checkRateLimit(ip: string): boolean {
+function checkRateLimit(ip) {
   const now = Date.now()
   const limit = 5 // 5 requests per hour
   const window = 60 * 60 * 1000 // 1 hour in milliseconds
@@ -49,8 +49,11 @@ function checkRateLimit(ip: string): boolean {
   return true
 }
 
-export async function POST(request: NextRequest) {
+export async function POST(request) {
   try {
+    // طباعة اختبارية للتأكد من قراءة المتغيرات داخل الـ Logs الخاصة بـ Vercel
+    console.log("Check SMTP USER:", process.env.SMTP_USER ? "Exists" : "Not Found");
+
     // Get client IP for rate limiting
     const ip = request.headers.get('x-forwarded-for') || 'unknown'
 
@@ -314,8 +317,8 @@ export async function POST(request: NextRequest) {
 }
 
 // Helper function to escape HTML to prevent XSS
-function escapeHtml(text: string): string {
-  const map: { [key: string]: string } = {
+function escapeHtml(text) {
+  const map = {
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
